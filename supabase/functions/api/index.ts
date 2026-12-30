@@ -1,5 +1,4 @@
 import postgres from 'npm:postgres@3.4.4';
-import * as D from 'npm:docx@8.5.0';
 import T from './tables.js';
 import {run,sheet} from './engine.js';
 
@@ -16,11 +15,11 @@ const ROLE_ARG=['loadData','getDaftarTahunOPD','getDaftarRisiko','getRisikoMangk
 const norm=s=>String(s).replace(/\s+/g,' ').trim().toLowerCase();
 const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];
 
-async function load(q){const sheets={};
-  for(const [name,[table,cols]] of Object.entries(T)){
-    const rows=await q`select * from ${q(table)} order by row_id`;
-    sheets[name]=sheet(cols,rows.map(r=>({id:r.row_id,cells:cols.map(c=>r[c])})));}
-  return sheets;}
+// Semua tabel diambil dalam SATU query (sebelumnya 13 kali bolak-balik)
+const ALL='select '+Object.entries(T).map(([n,[t]])=>`(select coalesce(json_agg(x order by x.row_id),'[]') from ${t} x) as "${n}"`).join(',');
+async function load(q){
+  const [data]=await q.unsafe(ALL);
+  return Object.fromEntries(Object.entries(T).map(([n,[,cols]])=>[n,sheet(cols,data[n].map(r=>({id:r.row_id,cells:cols.map(c=>r[c])})))]));}
 async function save(q,sheets){
   for(const [name,[table,cols]] of Object.entries(T)){
     const s=sheets[name];
@@ -31,6 +30,7 @@ async function save(q,sheets){
       if(r.id==null)await q`insert into ${q(table)} ${q(o)}`;
       else await q`update ${q(table)} set ${q(o)} where row_id=${r.id}`;}}}
 async function docx(blocks){
+  const D=await import('npm:docx@8.5.0'); // hanya dimuat saat membuat laporan
   const par=(b,fill)=>new D.Paragraph({alignment:b.align,children:b.text.split('\n').map((t,i)=>new D.TextRun({text:t,break:i?1:0,...b.style}))});
   const children=blocks.map(b=>b.pageBreak?new D.Paragraph({children:[new D.PageBreak()]}):b.rows?new D.Table({width:{size:100,type:'pct'},rows:b.rows.map(r=>new D.TableRow({children:r.map(c=>new D.TableCell({shading:c.fill?{fill:c.fill}:undefined,children:[par(c)]}))}))}):par(b));
   return await D.Packer.toBase64String(new D.Document({sections:[{children}]}));}
@@ -60,7 +60,7 @@ async function handle(fn,args,token){
     for(const a of args)if(a&&typeof a==='object'&&'opd' in a)a.opd=me.nama_opd;}
   const write=!/^(get|load|cek|diagnostik|generate)/.test(fn);
   let doc,result;
-  await db.begin(async q=>{
+  const work=async q=>{
     if(write)await q`select pg_advisory_xact_lock(2026)`; // pengganti LockService
     const sheets=await load(q);
     if(!admin){ // OPD tidak boleh menyentuh data OPD lain lewat ID
@@ -71,7 +71,8 @@ async function handle(fn,args,token){
     if(!Object.hasOwn(app.fns,fn))throw new Error('Fitur ini tidak tersedia: '+fn);
     result=app.fns[fn](...args);
     doc=app.state.doc;
-    if(write)await save(q,sheets);});
+    if(write)await save(q,sheets);};
+  if(write)await db.begin(work);else await work(db); // baca data tanpa transaksi
   if(doc&&result?.ok)result.base64=await docx(doc.blocks);
   return {result};}
 
