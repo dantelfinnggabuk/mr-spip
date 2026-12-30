@@ -1,6 +1,6 @@
 import postgres from 'npm:postgres@3.4.4';
 import T from './tables.js';
-import {run,sheet} from './engine.js';
+import {execute,norm} from './loader.js';
 
 const db=postgres(Deno.env.get('SUPABASE_DB_URL'),{prepare:false,max:2});
 const SECRET=Deno.env.get('SESSION_SECRET');
@@ -12,17 +12,12 @@ async function sign(s){const k=await crypto.subtle.importKey('raw',enc(SECRET),{
 const ADMIN=/Admin$|SemuaOPD|^getAdminDashboardData$|^get(Trenr|TrenR)/;
 const OPD_ARG=['generateKodeRisiko','getUrusanOPD','salinTargetTahunSebelumnya','salinTargetTahunSebelumnyaKS','loadData','getDaftarTahunOPD','getDaftarKomunikasi','getDaftarPemantauan','getDaftarRisiko','getRisikoUntukCarryOver','jalankanCarryOver','getRisikoMangkrak','getMaturitasOPD','diagnostikGenerateKode','importProgramDariMaster','cekMasterTersedia'];
 const ROLE_ARG=['loadData','getDaftarTahunOPD','getDaftarRisiko','getRisikoMangkrak'];
-const norm=s=>String(s).replace(/\s+/g,' ').trim().toLowerCase();
 const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];
 
-// Semua tabel diambil dalam SATU query (sebelumnya 13 kali bolak-balik)
-const ALL='select '+Object.entries(T).map(([n,[t]])=>`(select coalesce(json_agg(x order by x.row_id),'[]') from ${t} x) as "${n}"`).join(',');
-async function load(q){
-  const [data]=await q.unsafe(ALL);
-  return Object.fromEntries(Object.entries(T).map(([n,[,cols]])=>[n,sheet(cols,data[n].map(r=>({id:r.row_id,cells:cols.map(c=>r[c])})))]));}
 async function save(q,sheets){
   for(const [name,[table,cols]] of Object.entries(T)){
     const s=sheets[name];
+    if(!s)continue;
     if(s.deleted.length)await q`delete from ${q(table)} where row_id in ${q(s.deleted)}`;
     for(const r of s.rows){
       if(r.id!=null&&!r.dirty)continue;
@@ -62,16 +57,15 @@ async function handle(fn,args,token){
   let doc,result;
   const work=async q=>{
     if(write)await q`select pg_advisory_xact_lock(2026)`; // pengganti LockService
-    const sheets=await load(q);
     if(!admin){ // OPD tidak boleh menyentuh data OPD lain lewat ID
-      const ids=new Set(strings(args).filter(Boolean));
-      for(const [name,[,cols]] of Object.entries(T)){const o=cols.indexOf('nama_opd');
-        if(cols[0]==='id'&&sheets[name].rows.some(r=>ids.has(r.cells[0])&&norm(r.cells[o])!==norm(me.nama_opd)))throw new Error('Akses ditolak: data milik OPD lain.');}}
-    const app=run(sheets);
-    if(!Object.hasOwn(app.fns,fn))throw new Error('Fitur ini tidak tersedia: '+fn);
-    result=app.fns[fn](...args);
-    doc=app.state.doc;
-    if(write)await save(q,sheets);};
+      const ids=strings(args).filter(x=>/^(RSK|MON|EVL|KOM|PMT|PRG|KEG|SUB|KS|TGT|TGTKS)-/.test(x));
+      if(ids.length)for(const [table,cols] of Object.values(T)){
+        if(cols[0]!=='id')continue;
+        const rows=await q`select nama_opd from ${q(table)} where id in ${q(ids)}`;
+        if(rows.some(r=>norm(r.nama_opd)!==norm(me.nama_opd)))throw new Error('Akses ditolak: data milik OPD lain.');}}
+    const out=await execute((text,params)=>q.unsafe(text,params),fn,args,{opd:admin?null:me.nama_opd});
+    result=out.result;doc=out.doc;
+    if(write)await save(q,out.sheets);};
   if(write)await db.begin(work);else await work(db); // baca data tanpa transaksi
   if(doc&&result?.ok)result.base64=await docx(doc.blocks);
   return {result};}
