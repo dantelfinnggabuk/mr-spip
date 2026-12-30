@@ -5,7 +5,7 @@
     if(name==='withFailureHandler')return function(f){return runner(ok,f);};
     return function(){
       var args=[].slice.call(arguments);
-      fetch(window.API_URL,{method:'POST',headers:{'content-type':'application/json','x-session':sessionStorage.getItem('mr')||''},body:JSON.stringify({fn:name,args:args})})
+      fetch(window.API_URL+'?forceFunctionRegion=ap-southeast-1',{method:'POST',headers:{'content-type':'application/json','x-session':sessionStorage.getItem('mr')||''},body:JSON.stringify({fn:name,args:args})})
       .then(function(r){return r.json().then(function(j){
         if(r.status===401){alert('Sesi habis, silakan login ulang.');location.reload();return;}
         if(j.error)throw new Error(j.error);
