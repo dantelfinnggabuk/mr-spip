@@ -30,11 +30,18 @@ async function docx(blocks){
   const children=blocks.map(b=>b.pageBreak?new D.Paragraph({children:[new D.PageBreak()]}):b.rows?new D.Table({width:{size:100,type:'pct'},rows:b.rows.map(r=>new D.TableRow({children:r.map(c=>new D.TableCell({shading:c.fill?{fill:c.fill}:undefined,children:[par(c)]}))}))}):par(b));
   return await D.Packer.toBase64String(new D.Document({sections:[{children}]}));}
 
+const ALLOWED=new Set(["generateKodeRisiko", "getUrusanOPD", "loginUser", "gantiPassword", "getDaftarPenggunaAdmin", "tambahPenggunaAdmin", "ubahPenggunaAdmin", "resetPasswordAdmin", "hapusPenggunaAdmin", "getDaftarOPD", "getAdminDashboardData", "getKomunikasiPemantauanSemuaOPD", "getKonteksSemuaOPDAdmin", "getEvaluasiSemuaOPDAdmin", "salinTargetTahunSebelumnya", "salinTargetTahunSebelumnyaKS", "simpanProgram", "hapusProgram", "simpanKegiatan", "hapusKegiatan", "simpanSubKeg", "hapusSubKeg", "simpanKonteks", "simpanRisiko", "loadData", "getDaftarTahunOPD", "simpanKomunikasi", "getDaftarKomunikasi", "hapusEvaluasi", "hapusKomunikasi", "simpanPemantauan", "getDaftarPemantauan", "hapusPemantauan", "getDaftarRisiko", "getRisikoUntukCarryOver", "jalankanCarryOver", "updateMonitoring", "updateKejadianRTP", "updatePenanggungJawabRTP", "getRiwayatLintasTahun", "simpanEvaluasiRR", "updateStatusEval", "hapusRisiko", "getRisikoMangkrak", "getMaturitasOPD", "getMaturitasSemuaOPD", "importProgramDariMaster", "diagnostikGenerateKode", "migrasiStrukturKeTargetTahunan", "generateLaporanSemesterAdmin"]);
+const gagal=new Map(); // pembatas percobaan login (per instance server)
+
 async function handle(fn,args,token){
+  if(!ALLOWED.has(fn)||!Array.isArray(args))throw new Error('Permintaan tidak dikenal.');
   if(fn==='loginUser'){
     const [u,pw]=args.map(x=>String(x??'').trim());
+    const f=gagal.get(u);
+    if(f&&f.n>=5&&Date.now()<f.sampai)return {result:{ok:false,msg:'Terlalu banyak percobaan. Coba lagi 15 menit lagi.'}};
     const [r]=await db`select username,nama_opd,role from mr_users where username=${u} and password=extensions.crypt(${pw},password)`;
-    if(!r)return {result:{ok:false,msg:'Username atau password salah.'}};
+    if(!r){gagal.set(u,{n:f&&Date.now()<f.sampai?f.n+1:1,sampai:Date.now()+9e5});return {result:{ok:false,msg:'Username atau password salah.'}};}
+    gagal.delete(u);
     const body=btoa(encodeURIComponent(JSON.stringify({u:r.username,exp:Date.now()+12*36e5})));
     return {result:{ok:true,username:r.username,opd:r.nama_opd,role:r.role},token:body+'.'+await sign(body)};}
   const [body,sig]=String(token).split('.');
@@ -52,7 +59,7 @@ async function handle(fn,args,token){
   if(!admin){
     if(OPD_ARG.includes(fn))args[0]=me.nama_opd;
     if(ROLE_ARG.includes(fn))args[1]=me.role;
-    for(const a of args)if(a&&typeof a==='object'&&'opd' in a)a.opd=me.nama_opd;}
+    for(const a of args)if(a&&typeof a==='object'&&!Array.isArray(a))a.opd=me.nama_opd;}
   const write=!/^(get|load|cek|diagnostik|generate)/.test(fn);
   let doc,result;
   const work=async q=>{
@@ -65,7 +72,7 @@ async function handle(fn,args,token){
         if(rows.some(r=>norm(r.nama_opd)!==norm(me.nama_opd)))throw new Error('Akses ditolak: data milik OPD lain.');}}
     const out=await execute((text,params)=>q.unsafe(text,params),fn,args,{opd:admin?null:me.nama_opd});
     result=out.result;doc=out.doc;
-    if(write)await save(q,out.sheets);};
+    if(write&&result?.ok!==false)await save(q,out.sheets);}; // gagal = tidak ada yang disimpan
   if(write)await db.begin(work);else await work(db); // baca data tanpa transaksi
   if(doc&&result?.ok)result.base64=await docx(doc.blocks);
   return {result};}

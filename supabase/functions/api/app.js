@@ -1709,6 +1709,12 @@ function simpanRisiko(p) {
       kode = kodeOtomatis;
     }
 
+    var kunci = function(k) { return S(k).toUpperCase().replace(/\s+/g, ""); };
+    var smCek = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_MAS);
+    if (RS(smCek, 8).some(function(r) { return NORM(r[1]) === NORM(p.opd) && S(r[2]) === S(p.tahun||2026) && kunci(r[7]) === kunci(kode); })) {
+      return { ok:false, msg:"Kode Risiko " + kode + " sudah dipakai di tahun ini. Periksa apakah risiko sudah tersimpan, atau gunakan kode lain." };
+    }
+
     var sasaran = S(p.sasaran);
     if (jenis === "Operasional" && S(p.nama_sub)) sasaran = S(p.nama_sub);
 
@@ -2311,6 +2317,8 @@ function jalankanCarryOver(opd, tahunTujuan, daftarIdRisiko) {
         if (S(rowsM[i][0]) === S(idAsal)) { src = rowsM[i]; break; }
       }
       if (!src) return;
+      if (rowsM.some(function(r) { return S(r[31]) === S(idAsal) && S(r[2]) === String(tahunTujuan); })) return; // sudah pernah disalin
+      rowsM.push(["","",String(tahunTujuan),"","","","","","","","","","","","","","","","","","","","","","","","","","","","",S(idAsal)]);
 
       var tingkat = S(src[27]) || "ROO";
       // Kode urusan HARUS 2 digit (01-04). Jika sel sumber sempat tersimpan
@@ -2681,6 +2689,7 @@ function simpanEvaluasiRR(p) {
         dampak_akibat: p.dampak_akibat||"", pihak: p.pihak||"",
         d: p.d_baru, k: p.k_baru, pengendalian:"-", celah:"-", rtp: p.rtp_baru
       });
+      if (!hasilBaru.ok) return hasilBaru;
       SpreadsheetApp.flush();
       return { ok:true, msg:"Risiko Baru ["+S(p.kode)+"] ditambahkan ke register. Skor: "+aB0.skor+" ("+aB0.tingkat+")" };
     }
@@ -2883,7 +2892,7 @@ function terimaResidualTinggi(p) {
           sn.getRange(rN, 17).setValue("Selesai - Diterima (Residual Tinggi)");
           sn.getRange(rN, 18).setValue(
             "EKSEPSI: Risiko diterima pada skor " + skorSaatIni + " (" + tingkatSaatIni + ") oleh " +
-            S(p.penanggung_jawab) + " pada " + new Date().toLocaleDateString("id-ID") +
+            S(p.penanggung_jawab) + " pada " + new Date().toLocaleDateString("id-ID", { timeZone: "Asia/Makassar" }) +
             ". Justifikasi: " + S(p.justifikasi)
           );
           sn.getRange(rN, 19).setValue(new Date());
@@ -3112,7 +3121,7 @@ function _hitungMaturitasOPD(opd, tahun, dataCache) {
   detail.konteksStrategis = { ok: adaKonteksStrategis, ket: adaKonteksStrategis ? "Sudah diisi" : "Belum diisi" };
 
   // 2) Konteks Operasional — ada Program/Kegiatan/Sub Kegiatan tahun berjalan untuk OPD ini
-  var adaKonteksOperasional = dataCache.program.some(function(r) { return NORM(r[1]) === myOpd && S(r[2]) === tahunS; });
+  var adaKonteksOperasional = dataCache.program.some(function(r) { return NORM(r[1]) === myOpd && S(r[0]); }); // struktur program tidak terikat tahun
   detail.konteksOperasional = { ok: adaKonteksOperasional, ket: adaKonteksOperasional ? "Sudah diisi" : "Belum diisi" };
 
   // 3) Identifikasi Risiko — ada risiko tercatat di Register tahun berjalan
