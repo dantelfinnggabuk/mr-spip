@@ -245,17 +245,19 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 @media print{.topbar,.sbar,.sb,.no-print,.lov,.tc{display:none!important}.layout{display:block}.main{padding:0}}
 </style>
 <style>
-/* Sampul halaman login */
+/* Sampul halaman login: latar penuh, kotak login transparan */
 .lp{background:#0b0906!important;overflow:auto}
 .lp .lp-bolts,.lp .lp-particles,.lp .lp-hero{display:none!important}
-.lp::before{content:'';position:fixed;inset:0;background:url(sampul.jpg) center top/cover no-repeat;-webkit-mask:none;mask:none;opacity:1;animation:none;filter:brightness(.45)}
-.lp .lcard{background:rgba(16,12,6,.82);border-color:rgba(232,190,90,.45)}
+.lp::before{content:'';position:fixed;inset:0;background:url(sampul.jpg) center top/cover no-repeat;-webkit-mask:none;mask:none;opacity:1;animation:none;filter:brightness(.7)}
+.lp .lcard{background:rgba(10,8,5,.34);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-color:rgba(242,205,108,.55)}
 .lp .lcard::before{background:linear-gradient(90deg,transparent,#f2cd6c,transparent)}
+.lp .lcard .fi,.lp .lcard input{background-color:rgba(0,0,0,.35)}
+.lp .lcard,.lp .lcard *{text-shadow:0 1px 3px rgba(0,0,0,.75)}
 @media (min-width:901px) and (min-aspect-ratio:5/4){
-  .lp{justify-content:flex-start}
-  .lp::before{inset:-40px;filter:blur(26px) brightness(.35)}
-  .lp::after{content:'';position:fixed;left:0;top:0;bottom:0;width:66.67vh;background:url(sampul.jpg) center/contain no-repeat;box-shadow:12px 0 40px rgba(0,0,0,.55)}
-  .lp .lp-wrap{margin-left:66.67vh;width:calc(100% - 66.67vh)}
+  .lp{justify-content:flex-end}
+  .lp .lcard .lwelcome-sub,.lp .lcard .fl{color:#e5e7eb!important}
+  .lp::before{background:url(latar.jpg) left center/cover no-repeat;filter:none}
+  .lp .lp-wrap{width:auto;margin-right:5vw}
 }
 </style>
 </head>
