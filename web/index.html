@@ -2350,7 +2350,7 @@ function efektivitasBadge(status){
 }
 function S(v){return String(v==null?'':v).trim();}
 function N(v){var n=Number(v);return isNaN(n)?0:n;}
-function esc(v){return S(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function esc(v){return S(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function escQ(v){return S(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
 function v(id){var el=document.getElementById(id);return el?el.value:'';}
 
@@ -4593,7 +4593,7 @@ function doSimpanEval(){
     zona_lama:inf(sk(parseInt(v('ev_dl')),parseInt(v('ev_kl')))).w,
     rtp_lama:v('ev_rtpl'),alasan:v('ev_als'),
     d_baru:v('ev_db'),k_baru:v('ev_kb'),rtp_baru:v('ev_rtpb'),
-    jenis_risiko:v('ev_jns'),tahun:new Date().getFullYear()
+    jenis_risiko:v('ev_jns'),tahun:TAHUN_AKTIF
   };
   if(!p.kode||!p.uraian){toast('Kode dan Uraian Risiko wajib diisi!','err');return;}
   if(!p.rtp_baru){toast('RTP Baru wajib diisi!','err');return;}
