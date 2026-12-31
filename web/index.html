@@ -17,90 +17,90 @@
 :root{
   --bg:#F9FAFB;--surface:#FFFFFF;--surf2:#F3F4F6;
   --bdr:#E5E7EB;--bdr2:#D1D5DB;
-  --txt:#111827;--txt2:#374151;--mut:#6B7280;
-  --ac:#2563EB;--ac-h:#1D4ED8;--ac-s:#EFF6FF;--ac-b:#BFDBFE;
+  --txt:#272011;--txt2:#374151;--mut:#6B7280;
+  --ac:#c3911c;--ac-h:#b08319;--ac-s:#fdf9f1;--ac-b:#f7e8c6;
   --red:#DC2626;--red-s:#FEF2F2;--red-b:#FECACA;
   --ora:#D97706;--ora-s:#FFFBEB;--ora-b:#FDE68A;
   --yel:#CA8A04;--yel-s:#FEFCE8;--yel-b:#FEF08A;
   --grn:#16A34A;--grn-s:#F0FDF4;--grn-b:#BBF7D0;
   --blu:#2563EB;--blu-s:#EFF6FF;--blu-b:#BFDBFE;
   --pur:#7C3AED;
-  --sb-bg:#111827;--sb-txt:rgba(255,255,255,.75);--sb-txt-m:rgba(255,255,255,.4);
-  --sb-hover:rgba(255,255,255,.07);--sb-active:rgba(255,255,255,.11);--sb-ac:#3B82F6;
+  --sb-bg:#272011;--sb-txt:rgba(255,255,255,.75);--sb-txt-m:rgba(255,255,255,.4);
+  --sb-hover:rgba(255,255,255,.07);--sb-active:rgba(255,255,255,.11);--sb-ac:#dba31f;
   --sw:220px;--r:8px;--r-sm:6px;--r-lg:12px;
   --card:#FFFFFF;
-  --nv:#111827;--nv2:#2563EB;--nv3:#1D4ED8;
+  --nv:#272011;--nv2:#c3911c;--nv3:#b08319;
   --gold:#F59E0B;--gold2:#FBBF24;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);font-family:'Inter',sans-serif;font-size:.83rem;color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
 
 /* LOGIN */
-.lp{height:100vh;width:100vw;background:radial-gradient(ellipse 900px 700px at 78% 15%,rgba(14,116,144,.22) 0%,transparent 60%),radial-gradient(ellipse 800px 800px at 10% 90%,rgba(8,47,73,.35) 0%,transparent 60%),radial-gradient(ellipse 600px 600px at 92% 88%,rgba(34,211,238,.14) 0%,transparent 62%),linear-gradient(160deg,#060a16 0%,#0a1226 45%,#050810 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:16px}
-.lp::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.055) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 0%,transparent 78%);animation:gridDrift 26s linear infinite}
+.lp{height:100vh;width:100vw;background:radial-gradient(ellipse 900px 700px at 78% 15%,rgba(113,84,16,.22) 0%,transparent 60%),radial-gradient(ellipse 800px 800px at 10% 90%,rgba(71,53,10,.35) 0%,transparent 60%),radial-gradient(ellipse 600px 600px at 92% 88%,rgba(195,145,28,.14) 0%,transparent 62%),linear-gradient(160deg,#161106 0%,#261e0a 45%,#100d05 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:16px}
+.lp::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(218,162,31,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(218,162,31,.055) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 0%,transparent 78%);animation:gridDrift 26s linear infinite}
 @keyframes gridDrift{0%{background-position:0 0,0 0}100%{background-position:88px 44px,88px 44px}}
 .lp-particles{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.pdot{position:absolute;border-radius:50%;background:#a5f3fc;box-shadow:0 0 6px 1px rgba(165,243,252,.8);opacity:0;animation:pdotTwinkle ease-in-out infinite}
+.pdot{position:absolute;border-radius:50%;background:#f3deae;box-shadow:0 0 6px 1px rgba(243,222,174,.8);opacity:0;animation:pdotTwinkle ease-in-out infinite}
 @keyframes pdotTwinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--peak,.8);transform:scale(1)}}
 .lp-bolts{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9;mix-blend-mode:screen;pointer-events:none}
-.lp-bolts .bl{stroke:#22d3ee;stroke-linecap:round;fill:none;opacity:.35;animation:boltPulse 4.2s ease-in-out infinite}
-@keyframes boltPulse{0%,100%{opacity:.18;stroke:#0369a1}45%{opacity:1;stroke:#a5f3fc}55%{opacity:1;stroke:#a5f3fc}}
+.lp-bolts .bl{stroke:#c3911c;stroke-linecap:round;fill:none;opacity:.35;animation:boltPulse 4.2s ease-in-out infinite}
+@keyframes boltPulse{0%,100%{opacity:.18;stroke:#765711}45%{opacity:1;stroke:#f3deae}55%{opacity:1;stroke:#f3deae}}
 .lp-wrap{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(28px,4vw,70px);max-width:1240px;width:100%;max-height:100%;flex-wrap:wrap}
-.lcard{background:rgba(11,18,36,.62);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(103,232,249,.22);border-radius:20px;width:380px;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 44px rgba(34,211,238,.10),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden;flex-shrink:0}
-.lcard::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.85),transparent)}
+.lcard{background:rgba(36,28,11,.62);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(227,178,61,.22);border-radius:20px;width:380px;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 44px rgba(195,145,28,.10),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden;flex-shrink:0}
+.lcard::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(227,178,61,.85),transparent)}
 .lch{padding:18px 30px 0;text-align:center}
 .llogo{width:60px;height:auto;margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
-.lch-l1{color:#e0f2fe;font-weight:700;font-size:.78rem;letter-spacing:.01em;margin-bottom:1px}
-.lch-l2{color:#7dd3fc;font-weight:600;font-size:.72rem;letter-spacing:.02em;margin-bottom:6px}
-.lch-l3{color:#f0f9ff;font-weight:800;font-size:1.08rem;letter-spacing:.02em;margin-bottom:0}
+.lch-l1{color:#fbf4e3;font-weight:700;font-size:.78rem;letter-spacing:.01em;margin-bottom:1px}
+.lch-l2{color:#eed08b;font-weight:600;font-size:.72rem;letter-spacing:.02em;margin-bottom:6px}
+.lch-l3{color:#fdfaf2;font-weight:800;font-size:1.08rem;letter-spacing:.02em;margin-bottom:0}
 .lcb{padding:16px 30px 26px}
-.lwelcome{color:#e0f2fe;font-weight:800;font-size:1.02rem;margin-bottom:2px}
+.lwelcome{color:#fbf4e3;font-weight:800;font-size:1.02rem;margin-bottom:2px}
 .lwelcome-sub{color:#8896ab;font-size:.74rem;margin-bottom:16px}
 .fgrp{margin-bottom:12px}
 .fld-w{position:relative}
-.fld-w i.fic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#38bdf8;font-size:.78rem;opacity:.9;pointer-events:none}
+.fld-w i.fic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#daa21f;font-size:.78rem;opacity:.9;pointer-events:none}
 .fld-w .fpw-eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#64748b;cursor:pointer;font-size:.76rem}
 .fl{font-size:.68rem;font-weight:700;color:#93a4bb;display:block;margin-bottom:6px;letter-spacing:.03em}
-.fi{border:1px solid rgba(148,163,184,.22);border-radius:10px;padding:10px 14px 10px 36px;font-size:.84rem;width:100%;color:#f1f5f9;font-weight:600;background:rgba(255,255,255,.04);font-family:'Inter',sans-serif;transition:.18s}
+.fi{border:1px solid rgba(148,163,184,.22);border-radius:10px;padding:10px 14px 10px 36px;font-size:.84rem;width:100%;color:#f9f7f1;font-weight:600;background:rgba(255,255,255,.04);font-family:'Inter',sans-serif;transition:.18s}
 .fi::placeholder{color:rgba(148,163,184,.55);font-weight:500}
-.fi:focus{outline:none;border-color:#38bdf8;background:rgba(56,189,248,.07);box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+.fi:focus{outline:none;border-color:#daa21f;background:rgba(218,162,31,.07);box-shadow:0 0 0 3px rgba(218,162,31,.16)}
 .lrow{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px;font-size:.71rem}
-.lrow label{color:#b6c2d4;display:flex;align-items:center;gap:6px;cursor:pointer}
-.lrow a{color:#38bdf8;font-weight:600;text-decoration:none}
+.lrow label{color:#d4cbb6;display:flex;align-items:center;gap:6px;cursor:pointer}
+.lrow a{color:#daa21f;font-weight:600;text-decoration:none}
 .lrow a:hover{text-decoration:underline}
-.btn-login{background:linear-gradient(135deg,#22d3ee,#0369a1);color:#fff;border:none;border-radius:10px;padding:12px;width:100%;font-weight:700;font-size:.84rem;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.18s;box-shadow:0 10px 24px rgba(14,165,233,.4)}
+.btn-login{background:linear-gradient(135deg,#c3911c,#765711);color:#fff;border:none;border-radius:10px;padding:12px;width:100%;font-weight:700;font-size:.84rem;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.18s;box-shadow:0 10px 24px rgba(177,132,25,.4)}
 .btn-login:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn-login:active{transform:none}
 .ldiv{display:flex;align-items:center;gap:10px;margin:20px 0 14px;color:#4a5a72;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .ldiv::before,.ldiv::after{content:'';flex:1;height:1px;background:rgba(148,163,184,.18)}
 .lbio{display:flex;flex-direction:column;align-items:center;gap:8px}
-.lbio-ic{width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(56,189,248,.4);display:flex;align-items:center;justify-content:center;color:#38bdf8;font-size:1.15rem;cursor:pointer;transition:.18s}
-.lbio-ic:hover{background:rgba(56,189,248,.1);box-shadow:0 0 0 6px rgba(56,189,248,.08)}
+.lbio-ic{width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(218,162,31,.4);display:flex;align-items:center;justify-content:center;color:#daa21f;font-size:1.15rem;cursor:pointer;transition:.18s}
+.lbio-ic:hover{background:rgba(218,162,31,.1);box-shadow:0 0 0 6px rgba(218,162,31,.08)}
 .lbio span{color:#5b6b81;font-size:.68rem}
 .ae{background:rgba(220,38,38,.14);border:1px solid rgba(248,113,113,.4);border-radius:10px;padding:9px 12px;font-size:.72rem;color:#fca5a5;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .lp-hero{position:relative;width:clamp(300px,42vw,420px);height:clamp(380px,74vh,540px);max-width:92vw;flex-shrink:0}
-.rk-wrap{background:rgba(9,15,30,.4);border:1px solid rgba(103,232,249,.14);border-radius:16px;padding:6px}
+.rk-wrap{background:rgba(30,24,9,.4);border:1px solid rgba(227,178,61,.14);border-radius:16px;padding:6px}
 .rk-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.rk-conn{stroke:#38bdf8;stroke-width:1.6;stroke-dasharray:4 3;opacity:.75;animation:rkFlow 1.6s linear infinite,rkPulse 2.8s ease-in-out infinite}
-.rk-flow{stroke:#67e8f9;stroke-width:2;opacity:.9}
-.rk-loop{stroke:#22d3ee;stroke-width:1.8;stroke-dasharray:5 4;fill:none;opacity:.7;animation:rkFlow 2.4s linear infinite,rkPulse 3.2s ease-in-out infinite}
+.rk-conn{stroke:#daa21f;stroke-width:1.6;stroke-dasharray:4 3;opacity:.75;animation:rkFlow 1.6s linear infinite,rkPulse 2.8s ease-in-out infinite}
+.rk-flow{stroke:#e3b23d;stroke-width:2;opacity:.9}
+.rk-loop{stroke:#c3911c;stroke-width:1.8;stroke-dasharray:5 4;fill:none;opacity:.7;animation:rkFlow 2.4s linear infinite,rkPulse 3.2s ease-in-out infinite}
 @keyframes rkFlow{to{stroke-dashoffset:-40}}
 @keyframes rkPulse{0%,100%{opacity:.45}50%{opacity:1}}
-.rk-title{position:absolute;left:4.5%;top:2.5%;width:90.9%;height:5.7%;background:linear-gradient(135deg,#0e7490,#083344);border:1px solid rgba(103,232,249,.4);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#f0f9ff;font-weight:800;font-size:clamp(.62rem,2.6vh,.82rem);letter-spacing:.03em;text-align:center;z-index:2;box-shadow:0 0 18px rgba(34,211,238,.2)}
+.rk-title{position:absolute;left:4.5%;top:2.5%;width:90.9%;height:5.7%;background:linear-gradient(135deg,#715410,#423109);border:1px solid rgba(227,178,61,.4);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fdfaf2;font-weight:800;font-size:clamp(.62rem,2.6vh,.82rem);letter-spacing:.03em;text-align:center;z-index:2;box-shadow:0 0 18px rgba(195,145,28,.2)}
 .rk-bar{position:absolute;top:11.8%;width:10.5%;height:77.5%;border-radius:8px;display:flex;align-items:center;justify-content:center;z-index:2;background:linear-gradient(180deg,rgba(45,212,191,.35),rgba(13,148,136,.35));border:1px solid rgba(94,234,212,.5);box-shadow:0 0 16px rgba(45,212,191,.22);animation:rkBarGlow 3.4s ease-in-out infinite}
 .rk-bar-l{left:4.5%}
 .rk-bar-r{left:85%}
 .rk-bar span{writing-mode:vertical-rl;transform:rotate(180deg);color:#d1fae5;font-weight:700;font-size:clamp(.5rem,1.9vh,.66rem);letter-spacing:.06em;white-space:nowrap}
 @keyframes rkBarGlow{0%,100%{box-shadow:0 0 12px rgba(45,212,191,.15)}50%{box-shadow:0 0 24px rgba(45,212,191,.4)}}
-.rk-box{position:absolute;border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:2;color:#f8fafc;font-weight:700;font-size:clamp(.5rem,1.85vh,.66rem);line-height:1.25;padding:3px 8px}
-.rk-box-gray{left:21.8%;top:14.3%;width:56.4%;height:8.9%;background:rgba(100,116,139,.3);border:1px solid rgba(203,213,225,.4);animation:rkBoxGlow 3.6s ease-in-out infinite}
-.rk-box-blue{left:24.1%;width:51.8%;height:7.9%;background:rgba(56,189,248,.22);border:1px solid rgba(103,232,249,.5);animation:rkBoxGlow 3.6s ease-in-out infinite}
+.rk-box{position:absolute;border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:2;color:#fcfbf8;font-weight:700;font-size:clamp(.5rem,1.85vh,.66rem);line-height:1.25;padding:3px 8px}
+.rk-box-gray{left:21.8%;top:14.3%;width:56.4%;height:8.9%;background:rgba(100,116,139,.3);border:1px solid rgba(225,218,203,.4);animation:rkBoxGlow 3.6s ease-in-out infinite}
+.rk-box-blue{left:24.1%;width:51.8%;height:7.9%;background:rgba(218,162,31,.22);border:1px solid rgba(227,178,61,.5);animation:rkBoxGlow 3.6s ease-in-out infinite}
 .rk-b1{top:30.7%;animation-delay:.3s}
 .rk-b2{top:42.9%;animation-delay:.9s}
 .rk-b3{top:55%;animation-delay:1.5s}
 .rk-box-yellow{left:21.8%;top:75%;width:56.4%;height:8.9%;background:rgba(251,191,36,.22);border:1px solid rgba(253,224,71,.55);animation:rkBoxGlow 3.6s ease-in-out infinite;animation-delay:2.1s}
-@keyframes rkBoxGlow{0%,100%{box-shadow:0 0 0 rgba(103,232,249,0)}50%{box-shadow:0 0 16px rgba(103,232,249,.4)}}
-.rk-group{position:absolute;left:19.5%;top:26.8%;width:60.9%;height:44.6%;border:1px dashed rgba(103,232,249,.4);border-radius:8px;z-index:1}
-.rk-group-label{position:absolute;top:-9px;left:8px;background:#0a1226;padding:0 6px;color:#7dd3fc;font-size:clamp(.5rem,1.7vh,.62rem);font-weight:700}
+@keyframes rkBoxGlow{0%,100%{box-shadow:0 0 0 rgba(227,178,61,0)}50%{box-shadow:0 0 16px rgba(227,178,61,.4)}}
+.rk-group{position:absolute;left:19.5%;top:26.8%;width:60.9%;height:44.6%;border:1px dashed rgba(227,178,61,.4);border-radius:8px;z-index:1}
+.rk-group-label{position:absolute;top:-9px;left:8px;background:#261e0a;padding:0 6px;color:#eed08b;font-size:clamp(.5rem,1.7vh,.62rem);font-weight:700}
 .rk-caption{position:absolute;left:4.5%;top:92.8%;color:#64748b;font-size:clamp(.48rem,1.5vh,.58rem);font-style:italic;z-index:2}
 @media(prefers-reduced-motion:reduce){.rk-conn,.rk-loop,.rk-bar,.rk-box,.lp::before,.pdot,.lp-bolts .bl{animation:none}}
 .lp-wrap{row-gap:32px}
@@ -115,11 +115,11 @@ body{background:var(--bg);font-family:'Inter',sans-serif;font-size:.83rem;color:
 .brand-nm{font-size:.82rem;font-weight:700;color:#fff;line-height:1.2;letter-spacing:-.01em}
 .brand-sb{font-size:.6rem;color:rgba(255,255,255,.4)}
 .badge-opd{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.8);border-radius:20px;padding:3px 10px;font-size:.68rem}
-.yr-select{display:flex;align-items:center;gap:6px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:20px;padding:4px 10px 4px 12px;color:#93C5FD;font-size:.7rem;transition:.18s}
-.yr-select:hover{background:rgba(59,130,246,.22)}
-.yr-select i{font-size:.66rem;color:#60A5FA}
-.yr-select select{background:transparent;border:none;color:#93C5FD;font-size:.75rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;outline:none;padding:1px 2px}
-.yr-select select option{background:#1F2937;color:#fff}
+.yr-select{display:flex;align-items:center;gap:6px;background:rgba(219,163,31,.15);border:1px solid rgba(219,163,31,.3);border-radius:20px;padding:4px 10px 4px 12px;color:#f1d89f;font-size:.7rem;transition:.18s}
+.yr-select:hover{background:rgba(219,163,31,.22)}
+.yr-select i{font-size:.66rem;color:#e3b039}
+.yr-select select{background:transparent;border:none;color:#f1d89f;font-size:.75rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;outline:none;padding:1px 2px}
+.yr-select select option{background:#37301f;color:#fff}
 .btn-out{background:transparent;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65);border-radius:var(--r-sm);padding:4px 10px;font-size:.7rem;cursor:pointer;transition:.18s}
 .btn-out:hover{background:rgba(255,255,255,.08);color:#fff}
 
@@ -156,7 +156,7 @@ hr.sd{border:none;border-top:1px solid rgba(255,255,255,.06);margin:6px 12px}
 label.fl2{font-size:.69rem;font-weight:600;color:var(--txt2);display:block;margin-bottom:3px}
 .req{color:var(--red)}
 input.fi2,select.fi2,textarea.fi2{border:1.5px solid var(--bdr2);border-radius:var(--r-sm);padding:7px 10px;font-size:.79rem;width:100%;color:var(--txt);background:var(--surface);font-family:'Inter',sans-serif;transition:.15s;resize:vertical}
-input.fi2:focus,select.fi2:focus,textarea.fi2:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+input.fi2:focus,select.fi2:focus,textarea.fi2:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(195,145,28,.1)}
 input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76rem}
 
 /* PROGRAM TREE */
@@ -165,7 +165,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 .sipd-head-txt{font-weight:600;font-size:.78rem}
 .prog-row{border-bottom:1px solid var(--bdr)}
 .prog-hdr{background:var(--surf2);padding:9px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;transition:.12s}
-.prog-hdr:hover{background:#ECEFF4}
+.prog-hdr:hover{background:#f4f2ec}
 .prog-badge{background:var(--ac);color:#fff;border-radius:4px;padding:1px 7px;font-size:.62rem;font-weight:700;flex-shrink:0}
 .prog-name{font-weight:600;font-size:.78rem;color:var(--txt);flex:1}
 .prog-arrow{color:var(--mut);font-size:.66rem;transition:transform .18s;flex-shrink:0}
@@ -208,7 +208,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 .tw{background:var(--surface);border-radius:var(--r);border:1px solid var(--bdr);overflow:hidden}
 .tbl{width:100%;border-collapse:collapse;font-size:.74rem}
 .tbl th{background:var(--sb-bg);color:rgba(255,255,255,.85);padding:7px 8px;font-weight:600;font-size:.66rem;text-align:center;white-space:nowrap}
-.tbl th.sub{background:#1F2937;font-size:.63px;font-weight:500}
+.tbl th.sub{background:#37301f;font-size:.63px;font-weight:500}
 .tbl td{padding:6px 8px;border-bottom:1px solid var(--bdr);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:none}.tbl tr:hover td{background:var(--surf2)}
 .cs{text-align:center;font-weight:800;font-size:.84rem;min-width:32px}
@@ -226,7 +226,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 .modal-content{border:none;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.15)}
 .mh{background:var(--sb-bg);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
 .mh h6{margin:0;font-weight:600;font-size:.82rem;letter-spacing:-.01em}.mh .btn-close{filter:invert(1);opacity:.6}.mh .btn-close:hover{opacity:1}
-.lov{position:fixed;inset:0;background:rgba(17,24,39,.6);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(2px)}
+.lov{position:fixed;inset:0;background:rgba(39,32,17,.6);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(2px)}
 .lbx{background:var(--surface);border-radius:var(--r-lg);padding:24px 32px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.15);border:1px solid var(--bdr)}
 .spn{width:32px;height:32px;border:3px solid var(--bdr2);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -235,7 +235,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 .ti{border-radius:var(--r);padding:9px 13px;margin-bottom:7px;font-size:.74rem;display:flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(0,0,0,.12);animation:toastIn .25s ease;max-width:340px;border:1px solid transparent}
 .ti.ok{background:var(--grn-s);color:#166534;border-color:var(--grn-b)}
 .ti.err{background:var(--red-s);color:#991B1B;border-color:var(--red-b)}
-.ti.inf{background:var(--ac-s);color:#1E40AF;border-color:var(--ac-b)}
+.ti.inf{background:var(--ac-s);color:#906c19;border-color:var(--ac-b)}
 @keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
 .hidden{display:none!important}
 #sb-admin .si.active::before{background:#A78BFA}
@@ -259,6 +259,14 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
   .lp::before{background:url(latar.jpg) left center/cover no-repeat;filter:none}
   .lp .lp-wrap{width:auto;margin-right:5vw}
 }
+</style>
+<style>
+/* Tema emas */
+:root{--ac:#8f6410;--ac-h:#74500b;--ac-s:#fbf6e6;--ac-b:#e8d294;--sb-bg:#14100a;--sb-ac:#d9ab3f;--nv:#14100a;--nv2:#8f6410;--nv3:#74500b;--bg:#fbfaf6}
+.btn-primary{--bs-btn-bg:#8f6410;--bs-btn-border-color:#8f6410;--bs-btn-hover-bg:#74500b;--bs-btn-hover-border-color:#74500b;--bs-btn-active-bg:#74500b}
+.lp .lcard button,.lp .lcard .btn-login{background:linear-gradient(135deg,#f6d77a,#c8952c)!important;color:#1c1405!important;text-shadow:none!important}
+.lp .lcard button *{color:#1c1405!important;text-shadow:none!important}
+.lp .lcard .fgrp button,.lp .lcard .fgrp button *{background:transparent!important;color:#e8d294!important}
 </style>
 </head>
 <body>
@@ -582,7 +590,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
             <i class="fa-solid fa-eye fpw-eye" onclick="togglePwEye(this)"></i></div>
         </div>
         <div class="lrow">
-          <label><input type="checkbox" checked style="accent-color:#38bdf8"> Ingat saya</label>
+          <label><input type="checkbox" checked style="accent-color:#daa21f"> Ingat saya</label>
           <a href="#" onclick="return false">Lupa password?</a>
         </div>
         <button class="btn-login" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</button>
@@ -592,7 +600,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
       <svg class="rk-svg" viewBox="0 0 440 560" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id="rkArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#67e8f9"/>
+        <path d="M0,0 L10,5 L0,10 z" fill="#e3b23d"/>
       </marker>
       <filter id="rkGlow" x="-60%" y="-60%" width="220%" height="220%">
         <feGaussianBlur stdDeviation="2.2" result="b1"/>
@@ -667,20 +675,20 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
       <div id="sb-opd" class="hidden">
         <button class="si" id="nav-dash" onclick="go('dash',this)"><span class="ico"><i class="fa-solid fa-chart-pie" style="color:var(--gold)"></i></span>Dashboard Risiko</button>
         <div class="sbl">Penetapan Konteks</div>
-        <button class="si" id="nav-ks" onclick="go('ks',this)"><span class="ico"><i class="fa-solid fa-landmark" style="color:#0891b2"></i></span>Konteks Strategis</button>
+        <button class="si" id="nav-ks" onclick="go('ks',this)"><span class="ico"><i class="fa-solid fa-landmark" style="color:#856313"></i></span>Konteks Strategis</button>
         <button class="si" id="nav-ko" onclick="go('ko',this)"><span class="ico"><i class="fa-solid fa-sitemap" style="color:#7c3aed"></i></span>Konteks Operasional</button>
         <hr class="sd">
         <div class="sbl">Identifikasi Risiko</div>
         <button class="si" id="nav-inp" onclick="go('inp',this)"><span class="ico"><i class="fa-solid fa-pen-to-square" style="color:#dc2626"></i></span>Input Risiko Baru</button>
-        <button class="si" id="nav-3b" onclick="go('3b',this)"><span class="ico"><i class="fa-solid fa-flag" style="color:#2563eb"></i></span>Risiko Strategis<span class="bdg" id="b3b">0</span></button>
+        <button class="si" id="nav-3b" onclick="go('3b',this)"><span class="ico"><i class="fa-solid fa-flag" style="color:#c3911c"></i></span>Risiko Strategis<span class="bdg" id="b3b">0</span></button>
         <button class="si" id="nav-3c" onclick="go('3c',this)"><span class="ico"><i class="fa-solid fa-gears" style="color:#d97706"></i></span>Risiko Operasional<span class="bdg" id="b3c">0</span></button>
         <button class="si" id="nav-f5" onclick="go('f5',this)"><span class="ico"><i class="fa-solid fa-circle-exclamation" style="color:#dc2626"></i></span>Risiko Prioritas<span class="bdg" id="bf5">0</span></button>
         <hr class="sd">
         <div class="sbl">Pengendalian</div>
         <button class="si" id="nav-f7" onclick="go('f7',this)"><span class="ico"><i class="fa-solid fa-shield" style="color:#16a34a"></i></span>RTP<span class="bdg" id="bf7">0</span></button>
-        <button class="si" id="nav-kom" onclick="go('kom',this)"><span class="ico"><i class="fa-solid fa-comments" style="color:#0891b2"></i></span>Komunikasi Pengendalian<span class="bdg" id="bkom">0</span></button>
+        <button class="si" id="nav-kom" onclick="go('kom',this)"><span class="ico"><i class="fa-solid fa-comments" style="color:#856313"></i></span>Komunikasi Pengendalian<span class="bdg" id="bkom">0</span></button>
         <button class="si" id="nav-pmt" onclick="go('pmt',this)"><span class="ico"><i class="fa-solid fa-magnifying-glass" style="color:#7c3aed"></i></span>Pemantauan Pengendalian<span class="bdg" id="bpmt">0</span></button>
-        <button class="si" id="nav-f10" onclick="go('f10',this)"><span class="ico"><i class="fa-solid fa-clipboard-check" style="color:#0891b2"></i></span>Kejadian Risiko &amp; Pelaksanaan RTP<span class="bdg" id="bf10">0</span></button>
+        <button class="si" id="nav-f10" onclick="go('f10',this)"><span class="ico"><i class="fa-solid fa-clipboard-check" style="color:#856313"></i></span>Kejadian Risiko &amp; Pelaksanaan RTP<span class="bdg" id="bf10">0</span></button>
         <button class="si" id="nav-evl" onclick="go('evl',this)"><span class="ico"><i class="fa-solid fa-arrows-rotate" style="color:#7c3aed"></i></span>Evaluasi Risk Register<span class="bdg" id="bevl">0</span></button>
         <hr class="sd">
         <div class="sbl">Laporan</div>
@@ -691,7 +699,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
         <hr class="sd">
         <div class="sbl">Referensi</div>
         <button class="si" id="nav-mtr" onclick="go('mtr',this)"><span class="ico"><i class="fa-solid fa-table-cells"></i></span>Matriks Risiko</button>
-        <button class="si" onclick="doBukaCarryOver()"><span class="ico"><i class="fa-solid fa-forward" style="color:#0891b2"></i></span>Bawa ke Tahun Depan</button>
+        <button class="si" onclick="doBukaCarryOver()"><span class="ico"><i class="fa-solid fa-forward" style="color:#856313"></i></span>Bawa ke Tahun Depan</button>
         <hr class="sd">
         <div class="sbl">Utilitas</div>
         <button class="si" onclick="doDiagnostik()"><span class="ico"><i class="fa-solid fa-stethoscope" style="color:#dc2626"></i></span>Diagnostik Data</button>
@@ -711,15 +719,15 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
         <div class="sbl">Command Center</div>
         <button class="si" id="nav-adm-dash" onclick="go('adm-dash',this)"><span class="ico"><i class="fa-solid fa-gauge-high" style="color:#A78BFA"></i></span>Dashboard Semua OPD</button>
         <button class="si" id="nav-adm-rank" onclick="go('adm-rank',this)"><span class="ico"><i class="fa-solid fa-ranking-star" style="color:#FBBF24"></i></span>Ranking &amp; Komparasi</button>
-        <button class="si" id="nav-adm-tbl" onclick="go('adm-tbl',this)"><span class="ico"><i class="fa-solid fa-table-list" style="color:#60A5FA"></i></span>Semua Risiko</button>
+        <button class="si" id="nav-adm-tbl" onclick="go('adm-tbl',this)"><span class="ico"><i class="fa-solid fa-table-list" style="color:#e3b039"></i></span>Semua Risiko</button>
         <hr class="sd">
         <div class="sbl">Penetapan Konteks</div>
         <button class="si" id="nav-adm-konteks" onclick="go('adm-konteks',this)"><span class="ico"><i class="fa-solid fa-landmark" style="color:#A78BFA"></i></span>Konteks Strategis &amp; Operasional</button>
         <hr class="sd">
         <div class="sbl">Pengendalian</div>
-        <button class="si" id="nav-adm-kom" onclick="go('adm-kom',this)"><span class="ico"><i class="fa-solid fa-comments" style="color:#22D3EE"></i></span>Komunikasi Pengendalian (Semua OPD)</button>
-        <button class="si" id="nav-adm-pmt" onclick="go('adm-pmt',this)"><span class="ico"><i class="fa-solid fa-magnifying-glass" style="color:#22D3EE"></i></span>Pemantauan Pengendalian (Semua OPD)</button>
-        <button class="si" id="nav-adm-f10" onclick="go('adm-f10',this)"><span class="ico"><i class="fa-solid fa-clipboard-check" style="color:#22D3EE"></i></span>Kejadian Risiko &amp; RTP (Semua OPD)</button>
+        <button class="si" id="nav-adm-kom" onclick="go('adm-kom',this)"><span class="ico"><i class="fa-solid fa-comments" style="color:#c3911c"></i></span>Komunikasi Pengendalian (Semua OPD)</button>
+        <button class="si" id="nav-adm-pmt" onclick="go('adm-pmt',this)"><span class="ico"><i class="fa-solid fa-magnifying-glass" style="color:#c3911c"></i></span>Pemantauan Pengendalian (Semua OPD)</button>
+        <button class="si" id="nav-adm-f10" onclick="go('adm-f10',this)"><span class="ico"><i class="fa-solid fa-clipboard-check" style="color:#c3911c"></i></span>Kejadian Risiko &amp; RTP (Semua OPD)</button>
         <button class="si" id="nav-adm-evl" onclick="go('adm-evl',this)"><span class="ico"><i class="fa-solid fa-arrows-rotate" style="color:#A78BFA"></i></span>Evaluasi Risk Register (Semua OPD)</button>
         <hr class="sd">
         <div class="sbl">Laporan</div>
@@ -762,7 +770,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
             <div id="adm-c-opd" style="font-size:2rem;font-weight:800;color:var(--pur)">-</div>
             <div style="font-size:.7rem;color:var(--mut)">OPD yang sudah input risiko</div>
           </div></div>
-          <div class="col-md-3"><div class="fc" style="border-color:rgba(37,99,235,.2);background:linear-gradient(135deg,#EFF6FF,#fff)">
+          <div class="col-md-3"><div class="fc" style="border-color:rgba(195,145,28,.2);background:linear-gradient(135deg,#fdf9f1,#fff)">
             <div class="fct" style="color:var(--ac)"><i class="fa-solid fa-flag"></i> Rata-rata Risiko Strategis</div>
             <div style="display:flex;align-items:center;gap:10px">
               <div id="adm-c-strat-box" class="sbox sbb" style="width:48px;height:48px;font-size:1.1rem">-</div>
@@ -977,13 +985,13 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
               <div class="fct"><i class="fa-solid fa-table"></i> Sebaran Jumlah Risiko per Sel &mdash; klik sel untuk lihat daftar risikonya</div>
               <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem;text-align:center">
                 <thead>
-                  <tr><th colspan="2" style="border:1px solid #ddd;padding:5px;background:#f0f4f8"></th><th colspan="5" style="border:1px solid #ddd;padding:5px;background:var(--nv);color:#fff">Tingkat Dampak</th></tr>
-                  <tr><th colspan="2" style="border:1px solid #ddd;padding:4px;background:#f0f4f8"></th>
-                    <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">1<br><small>Sgt Kecil</small></th>
-                    <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">2<br><small>Kecil</small></th>
-                    <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">3<br><small>Sedang</small></th>
-                    <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">4<br><small>Besar</small></th>
-                    <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">5<br><small>Sgt Besar</small></th>
+                  <tr><th colspan="2" style="border:1px solid #ddd;padding:5px;background:#f8f6f0"></th><th colspan="5" style="border:1px solid #ddd;padding:5px;background:var(--nv);color:#fff">Tingkat Dampak</th></tr>
+                  <tr><th colspan="2" style="border:1px solid #ddd;padding:4px;background:#f8f6f0"></th>
+                    <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">1<br><small>Sgt Kecil</small></th>
+                    <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">2<br><small>Kecil</small></th>
+                    <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">3<br><small>Sedang</small></th>
+                    <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">4<br><small>Besar</small></th>
+                    <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">5<br><small>Sgt Besar</small></th>
                   </tr>
                 </thead><tbody id="adm-mtr-heat"></tbody>
               </table></div>
@@ -1015,7 +1023,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
           <button class="bp bsm" onclick="muatAdminRadar()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
         </div>
 
-        <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#1e40af">
+        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#906c19">
           <i class="fa-solid fa-circle-info"></i> Skor menilai kelengkapan PROSES siklus manajemen risiko per OPD (konteks, identifikasi, RTP, pemantauan, evaluasi) &mdash; bukan menilai benar/salah isi risiko OPD. OPD dengan skor rendah paling ditampilkan di atas supaya bisa didampingi lebih dulu.
         </div>
 
@@ -1165,8 +1173,8 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
         <div class="row g-3 mb-3">
           <div class="col-md-4">
-            <div class="fc h-100" style="border-color:#2563eb20;background:linear-gradient(135deg,#eff6ff,#fff)">
-              <div class="fct" style="color:#1d4ed8"><i class="fa-solid fa-flag"></i> Nilai Risiko Strategis</div>
+            <div class="fc h-100" style="border-color:#2563eb20;background:linear-gradient(135deg,#fdf9f1,#fff)">
+              <div class="fct" style="color:#b08319"><i class="fa-solid fa-flag"></i> Nilai Risiko Strategis</div>
               <div style="display:flex;align-items:center;gap:12px;padding:6px 0">
                 <div id="dash-skor-strat" class="sbox" style="width:56px;height:56px;font-size:1.3rem;flex-shrink:0">-</div>
                 <div>
@@ -1221,7 +1229,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-ks" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-landmark" style="color:#0891b2"></i> Penetapan Konteks Risiko Strategis OPD</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-landmark" style="color:#856313"></i> Penetapan Konteks Risiko Strategis OPD</h5>
             <div class="ps">Lampiran 5 Form 2.b &middot; Perbup MR Manggarai Barat 2024</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="muat()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
@@ -1229,11 +1237,11 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
             <button class="bsc bsm" onclick="bukaPraCetak('konteks')"><i class="fa-solid fa-print"></i> Cetak</button>
           </div>
         </div>
-        <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.7rem;color:#1e40af">
+        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.7rem;color:#906c19">
           <i class="fa-solid fa-circle-info"></i> Tujuan Strategis, Sasaran, dan IKU berlaku untuk semua tahun dalam periode Renstra ini. Yang perlu diperbarui tiap tahun cuma <b>Target IKU</b> dan <b>Target Sasaran</b> di bawah &mdash; kalau belum diisi untuk tahun ini, gunakan tombol <b>"Salin Target dari Tahun Lain"</b> di atas.
         </div>
-        <div id="ks-view" class="hidden fc mb-2" style="background:#f0f7ff;border-color:#bcd8f5">
-          <div class="fct" style="color:#1a4e7a"><i class="fa-solid fa-circle-check" style="color:#16a34a"></i> Penetapan Konteks Strategis Tersimpan</div>
+        <div id="ks-view" class="hidden fc mb-2" style="background:#fdfaf2;border-color:#f5e4bc">
+          <div class="fct" style="color:#7a5d1a"><i class="fa-solid fa-circle-check" style="color:#16a34a"></i> Penetapan Konteks Strategis Tersimpan</div>
           <div class="row g-2" id="ks-detail"></div>
         </div>
         <div class="fc">
@@ -1275,14 +1283,14 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
             <button class="bpur" onclick="bukaModalProgram(null)"><i class="fa-solid fa-plus"></i> Tambah Program</button>
           </div>
         </div>
-        <div class="fc mb-2" style="background:#f8fafc">
+        <div class="fc mb-2" style="background:#fcfbf8">
           <div class="row g-2">
             <div class="col-md-2"><label class="fl2">Tahun</label><input id="ko_thn" type="number" class="fi2"></div>
             <div class="col-md-4"><label class="fl2">Periode</label><input id="ko_per" class="fi2" placeholder="Renstra 2021-2026"></div>
             <div class="col-md-6"><label class="fl2">Urusan</label><input id="ko_uru" class="fi2" placeholder="Urusan Pemerintah Fungsi Penunjang"></div>
           </div>
         </div>
-        <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.7rem;color:#1e40af">
+        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.7rem;color:#906c19">
           <i class="fa-solid fa-circle-info"></i> Nama Program/Kegiatan/Sub Kegiatan berlaku untuk semua tahun. Target/indikatornya khusus per tahun &mdash; kalau target tahun ini belum diisi, gunakan tombol <b>"Salin Target dari Tahun Lain"</b> di atas supaya tidak perlu mengetik ulang dari nol.
         </div>
         <div class="sipd-wrap">
@@ -1393,7 +1401,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-3b" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-flag" style="color:#2563eb"></i> Identifikasi &amp; Analisis Risiko Strategis OPD</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-flag" style="color:#c3911c"></i> Identifikasi &amp; Analisis Risiko Strategis OPD</h5>
             <div class="ps">Risiko atas Sasaran Strategis Perangkat Daerah (Renstra/RPJMD)</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="muat()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
@@ -1545,7 +1553,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-kom" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-comments" style="color:#0891b2"></i> Komunikasi Kegiatan Pengendalian</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-comments" style="color:#856313"></i> Komunikasi Kegiatan Pengendalian</h5>
             <div class="ps">Rencana dan Realisasi atas Pengkomunikasian atas Kegiatan Pengendalian yang Dibangun</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="bukaModalKom()"><i class="fa-solid fa-plus"></i> Tambah Data</button>
@@ -1587,13 +1595,13 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-f10" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-clipboard-check" style="color:#0891b2"></i> Kejadian Risiko &amp; Pelaksanaan RTP</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-clipboard-check" style="color:#856313"></i> Kejadian Risiko &amp; Pelaksanaan RTP</h5>
             <div class="ps">Pencatatan Kejadian Risiko &amp; Status Pelaksanaan RTP untuk setiap risiko (Form 10 Lampiran Perbup)</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="muat()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
           </div>
         </div>
-        <div style="background:#ecfeff;border:1px solid #67e8f9;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#155e75">
+        <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#755815">
           <i class="fa-solid fa-circle-info"></i> Klik <b>Catat/Perbarui</b> pada baris risiko untuk mengisi Form 10 (tanggal kejadian, sebab, dampak, status efektivitas RTP, dan bukti dukung). Data di sini bersumber sama dengan menu RTP.
         </div>
         <div class="tw" style="overflow-x:auto">
@@ -1644,7 +1652,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
           <button class="bp bsm" onclick="muatRadarOPD()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
         </div>
 
-        <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#1e40af">
+        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#906c19">
           <i class="fa-solid fa-circle-info"></i> Halaman ini bersifat bantu-ingat, bukan alat persetujuan. Skor menilai kelengkapan PROSES (apakah setiap tahap siklus sudah dijalankan) &mdash; bukan menilai benar/salah isi risiko, yang tetap sepenuhnya wewenang OPD sebagai pemilik risiko.
         </div>
 
@@ -1684,13 +1692,13 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
           <div class="col-lg-7"><div class="fc"><div class="fct"><i class="fa-solid fa-table"></i> Matriks 5&times;5</div>
             <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem;text-align:center">
               <thead>
-                <tr><th colspan="2" style="border:1px solid #ddd;padding:5px;background:#f0f4f8"></th><th colspan="5" style="border:1px solid #ddd;padding:5px;background:var(--nv);color:#fff">Tingkat Dampak</th></tr>
-                <tr><th colspan="2" style="border:1px solid #ddd;padding:4px;background:#f0f4f8"></th>
-                  <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">1<br><small>Sgt Kecil</small></th>
-                  <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">2<br><small>Kecil</small></th>
-                  <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">3<br><small>Sedang</small></th>
-                  <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">4<br><small>Besar</small></th>
-                  <th style="border:1px solid #ddd;padding:4px;background:#e8f0fb">5<br><small>Sgt Besar</small></th>
+                <tr><th colspan="2" style="border:1px solid #ddd;padding:5px;background:#f8f6f0"></th><th colspan="5" style="border:1px solid #ddd;padding:5px;background:var(--nv);color:#fff">Tingkat Dampak</th></tr>
+                <tr><th colspan="2" style="border:1px solid #ddd;padding:4px;background:#f8f6f0"></th>
+                  <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">1<br><small>Sgt Kecil</small></th>
+                  <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">2<br><small>Kecil</small></th>
+                  <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">3<br><small>Sedang</small></th>
+                  <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">4<br><small>Besar</small></th>
+                  <th style="border:1px solid #ddd;padding:4px;background:#fbf5e8">5<br><small>Sgt Besar</small></th>
                 </tr>
               </thead><tbody id="mxb"></tbody>
             </table></div></div></div>
@@ -1751,7 +1759,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-list-check"></i> <span id="mdlKegTitle">Tambah Kegiatan</span></h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <input type="hidden" id="keg_id"><input type="hidden" id="keg_id_prg">
-      <div id="keg_prg_info" style="background:#f0f7ff;border:1px solid #bcd8f5;border-radius:6px;padding:6px 10px;font-size:.72rem;color:#1a4e7a;margin-bottom:10px"></div>
+      <div id="keg_prg_info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:6px 10px;font-size:.72rem;color:#7a5d1a;margin-bottom:10px"></div>
       <div class="row g-2">
         <div class="col-md-3"><label class="fl2">Kode Kegiatan</label><input id="keg_kode" class="fi2" placeholder="1.1 / 1.2..."></div>
         <div class="col-md-9"><label class="fl2">Nama Kegiatan <span class="req">*</span></label><input id="keg_nama" class="fi2" placeholder="Penyelenggaraan Pengawasan Internal"></div>
@@ -1775,7 +1783,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-list-ul"></i> <span id="mdlSubTitle">Tambah Sub Kegiatan</span></h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <input type="hidden" id="sub_id"><input type="hidden" id="sub_id_keg">
-      <div id="sub_keg_info" style="background:#f0f7ff;border:1px solid #bcd8f5;border-radius:6px;padding:6px 10px;font-size:.72rem;color:#1a4e7a;margin-bottom:10px"></div>
+      <div id="sub_keg_info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:6px 10px;font-size:.72rem;color:#7a5d1a;margin-bottom:10px"></div>
       <div class="row g-2">
         <div class="col-md-3"><label class="fl2">Kode Sub Kegiatan</label><input id="sub_kode" class="fi2" placeholder="1.1.01..."></div>
         <div class="col-md-9"><label class="fl2">Nama Sub Kegiatan <span class="req">*</span></label><input id="sub_nama" class="fi2" placeholder="Pengawasan Kinerja Pemerintah Daerah"></div>
@@ -1799,8 +1807,8 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-pen-fancy"></i> Update Pantauan Risiko</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <input type="hidden" id="mm_id">
-      <div id="mm_info" style="background:#f8fafc;border-radius:6px;padding:8px 11px;font-size:.74rem;color:var(--mut);margin-bottom:10px"></div>
-      <div style="background:#ecfeff;border:1px solid #67e8f9;border-radius:6px;padding:8px 11px;font-size:.7rem;color:#155e75;margin-bottom:10px">
+      <div id="mm_info" style="background:#fcfbf8;border-radius:6px;padding:8px 11px;font-size:.74rem;color:var(--mut);margin-bottom:10px"></div>
+      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:6px;padding:8px 11px;font-size:.7rem;color:#755815;margin-bottom:10px">
         <i class="fa-solid fa-circle-info"></i> Form ini hanya untuk mencatat <b>status pelaksanaan</b> RTP di lapangan. Nilai risiko (Dampak/Kemungkinan/Skor) TIDAK bisa diubah dari sini — perubahan skor hanya sah melalui menu <b>Evaluasi Risk Register</b>.
       </div>
       <div class="row g-2">
@@ -1827,7 +1835,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-clipboard-check"></i> Pencatatan Kejadian Risiko & Pelaksanaan RTP <span style="font-weight:400;font-size:.7rem;opacity:.7">(Form 10 Lampiran Perbup)</span></h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <input type="hidden" id="f10_id">
-      <div id="f10_info" style="background:#f8fafc;border-radius:6px;padding:8px 11px;font-size:.74rem;color:var(--mut);margin-bottom:10px"></div>
+      <div id="f10_info" style="background:#fcfbf8;border-radius:6px;padding:8px 11px;font-size:.74rem;color:var(--mut);margin-bottom:10px"></div>
 
       <div class="fc mb-2">
         <div class="fct"><i class="fa-solid fa-bolt"></i> Kejadian Risiko (apakah risiko ini benar-benar terjadi tahun berjalan?)</div>
@@ -1856,7 +1864,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div class="fc">
         <div class="fct"><i class="fa-solid fa-circle-check"></i> Evaluasi Status Efektivitas RTP <span style="font-weight:400;font-size:.68rem;opacity:.75">(diisi belakangan, setelah dampaknya terhadap selera risiko bisa diukur)</span></div>
-        <div style="font-size:.7rem;color:var(--mut);background:#f8fafc;border-radius:6px;padding:7px 10px;margin-bottom:8px">
+        <div style="font-size:.7rem;color:var(--mut);background:#fcfbf8;border-radius:6px;padding:7px 10px;margin-bottom:8px">
           <i class="fa-solid fa-circle-info"></i> Biasanya begitu RTP baru dilaksanakan, efektivitasnya terhadap penurunan risiko BELUM bisa langsung diukur. Kolom di bawah ini boleh dibiarkan <b>"Belum Dilaksanakan"</b> / <b>"Efektivitas Belum Dapat Diukur"</b> dulu, dan baru dipastikan "Efektif"/"Belum Efektif"-nya pada pemantauan periode berikutnya.
         </div>
         <div class="row g-2">
@@ -2099,7 +2107,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-stethoscope"></i> Diagnostik Data — Kenapa data tidak terbaca?</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <div id="diag-loading" class="hidden" style="text-align:center;padding:30px"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.5rem;color:var(--nv2)"></i><p style="margin-top:10px;color:var(--mut)">Memeriksa data di spreadsheet...</p></div>
-      <pre id="diag-output" style="background:#0d1117;color:#c9d1d9;padding:14px;border-radius:8px;font-size:.72rem;line-height:1.5;max-height:65vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:'Courier New',monospace"></pre>
+      <pre id="diag-output" style="background:#17140d;color:#c9d1d9;padding:14px;border-radius:8px;font-size:.72rem;line-height:1.5;max-height:65vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:'Courier New',monospace"></pre>
     </div>
     <div class="modal-footer py-2 px-3">
       <button class="bsc bsm" onclick="copyDiagOutput('diag-output')"><i class="fa-solid fa-copy"></i> Salin Hasil</button>
@@ -2119,7 +2127,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
         <div class="mt-2"><button class="bw bsm" onclick="doPerbaikiFormatJalankan()"><i class="fa-solid fa-play"></i> Jalankan Sekarang</button></div>
       </div>
       <div id="fix-loading" class="hidden" style="text-align:center;padding:30px"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.5rem;color:var(--nv2)"></i><p style="margin-top:10px;color:var(--mut)">Memformat seluruh sheet, mohon tunggu...</p></div>
-      <pre id="fix-output" style="background:#0d1117;color:#c9d1d9;padding:14px;border-radius:8px;font-size:.72rem;line-height:1.5;max-height:55vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:'Courier New',monospace"></pre>
+      <pre id="fix-output" style="background:#17140d;color:#c9d1d9;padding:14px;border-radius:8px;font-size:.72rem;line-height:1.5;max-height:55vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:'Courier New',monospace"></pre>
     </div>
     <div class="modal-footer py-2 px-3">
       <button class="bsc bsm" onclick="copyDiagOutput('fix-output')"><i class="fa-solid fa-copy"></i> Salin Hasil</button>
@@ -2132,7 +2140,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
   <div class="modal-dialog modal-xl"><div class="modal-content">
     <div class="mh"><h6><i class="fa-solid fa-forward"></i> Bawa Risiko ke Tahun Berikutnya (Carry-Over)</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
-      <div style="background:#ecfeff;border:1px solid #67e8f9;border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:.78rem;color:#155e75">
+      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:.78rem;color:#755815">
         <i class="fa-solid fa-circle-info"></i> <b>Seluruh risiko</b> pada tahun asal ditampilkan di sini (apa pun status siklusnya) &mdash; karena setiap tahun anggaran tetap wajib memiliki Risk Register tersendiri sesuai ketentuan SPIP. Risiko yang sebelumnya sudah "Diterima" pun tetap bisa dibawa untuk dipantau ulang di tahun baru.<br>
         <i class="fa-solid fa-wand-magic-sparkles"></i> <b>Kode risiko tahun baru dibuat OTOMATIS</b> (tidak perlu input manual) &mdash; melanjutkan urutan terakhir di tahun tujuan untuk Tingkat/Urusan/OPD yang sama, walaupun tahun tujuan sudah berisi risiko lain. Status siklus risiko baru akan direset ke "Dimitigasi" (siklus pemantauan baru dimulai).
       </div>
@@ -2167,7 +2175,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
   <div class="modal-dialog"><div class="modal-content">
     <div class="mh"><h6><i class="fa-solid fa-copy"></i> Salin Target dari Tahun Lain</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
-      <div style="background:#ecfeff;border:1px solid #67e8f9;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#155e75">
+      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#755815">
         <i class="fa-solid fa-circle-info"></i> Menyalin seluruh <b>target/indikator</b> Program, Kegiatan, dan Sub Kegiatan dari tahun asal ke tahun tujuan. Nama/kode Program-nya sendiri tidak perlu disalin karena memang sudah dipakai bersama semua tahun. Target yang <b>sudah ada</b> di tahun tujuan tidak akan tertimpa/dilewati &mdash; aman dijalankan berkali-kali.
       </div>
       <div class="row g-2">
@@ -2186,7 +2194,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
   <div class="modal-dialog"><div class="modal-content">
     <div class="mh"><h6><i class="fa-solid fa-copy"></i> Salin Target Konteks Strategis dari Tahun Lain</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
-      <div style="background:#ecfeff;border:1px solid #67e8f9;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#155e75">
+      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#755815">
         <i class="fa-solid fa-circle-info"></i> Menyalin seluruh <b>Target IKU</b> dan <b>Target Sasaran</b> dari tahun asal ke tahun tujuan. Tujuan/Sasaran/IKU-nya sendiri tidak perlu disalin karena memang sudah dipakai bersama semua tahun. Kalau tahun tujuan sudah punya target, tidak akan tertimpa.
       </div>
       <div class="row g-2">
@@ -2221,7 +2229,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
   <div class="modal-dialog modal-lg"><div class="modal-content">
     <div class="mh"><h6><i class="fa-solid fa-timeline"></i> Riwayat Lintas Tahun</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
-      <div id="rw-info" style="background:#f8fafc;border-radius:6px;padding:8px 11px;font-size:.74rem;color:var(--mut);margin-bottom:12px"></div>
+      <div id="rw-info" style="background:#fcfbf8;border-radius:6px;padding:8px 11px;font-size:.74rem;color:var(--mut);margin-bottom:12px"></div>
       <div id="rw-chart-wrap" style="margin-bottom:14px"></div>
       <div id="rw-timeline"><div class="es"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat riwayat...</p></div></div>
     </div>
@@ -2265,7 +2273,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
       <div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#991b1b;line-height:1.5">
         <i class="fa-solid fa-triangle-exclamation"></i> <b>Ini adalah pengecualian (eksepsi).</b> Sesuai Pedoman Pengelolaan Risiko, risiko bertingkat Sedang s/d Sangat Tinggi seharusnya <b>ditangani</b> hingga turun ke level Rendah/Sangat Rendah. Gunakan opsi ini <u>hanya</u> jika seluruh opsi pengendalian yang realistis sudah dicoba dan skor tetap tidak dapat diturunkan lebih lanjut &mdash; misalnya karena keterbatasan anggaran, kewenangan di luar OPD, atau faktor eksternal yang tidak dapat dikendalikan.
       </div>
-      <div id="res-info" style="background:#f8fafc;border:1px solid var(--bdr);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.8rem"></div>
+      <div id="res-info" style="background:#fcfbf8;border:1px solid var(--bdr);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.8rem"></div>
       <div class="row g-2">
         <div class="col-12"><label class="fl2">Justifikasi / Alasan Penerimaan Risiko <span class="req">*</span></label>
           <textarea id="res_just" class="fi2" rows="4" placeholder="Jelaskan: opsi pengendalian apa saja yang sudah dicoba, mengapa tidak/belum efektif, dan mengapa skor ini dinilai sudah merupakan batas realistis yang dapat dicapai..."></textarea>
@@ -2287,7 +2295,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-key"></i> Ganti Password</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <div id="gpw-err" class="ae hidden" style="margin-bottom:12px"></div>
-      <div id="gpw-info" style="background:#f0f7ff;border:1px solid #bcd8f5;border-radius:6px;padding:8px 11px;font-size:.74rem;color:#1a4e7a;margin-bottom:12px"></div>
+      <div id="gpw-info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:8px 11px;font-size:.74rem;color:#7a5d1a;margin-bottom:12px"></div>
       <div class="row g-2">
         <div class="col-12"><label class="fl2">Password Lama <span class="req">*</span></label><input id="gpw_lama" type="password" class="fi2" placeholder="Masukkan password saat ini" onkeydown="if(event.key==='Enter')document.getElementById('gpw_baru').focus()"></div>
         <div class="col-12"><label class="fl2">Password Baru <span class="req">*</span></label><input id="gpw_baru" type="password" class="fi2" placeholder="Minimal 5 karakter" onkeydown="if(event.key==='Enter')document.getElementById('gpw_konfirmasi').focus()"></div>
@@ -2348,7 +2356,7 @@ function statusBadge(status){
     'Dimitigasi':{bg:'#fef3c7',c:'#92400e',ic:'shield-halved',label:'Dimitigasi'},
     'Diterima':{bg:'#dcfce7',c:'#166534',ic:'circle-check',label:'Diterima'},
     'Diterima (Residual Tinggi)':{bg:'#fee2e2',c:'#991b1b',ic:'triangle-exclamation',label:'Diterima (Residual Tinggi)'},
-    'Carry-Over':{bg:'#dbeafe',c:'#1e40af',ic:'forward',label:'Carry-Over'}
+    'Carry-Over':{bg:'#faf2df',c:'#906c19',ic:'forward',label:'Carry-Over'}
   }[status]||{bg:'#e5e7eb',c:'#374151',ic:'circle-question',label:status};
   return '<span style="font-size:.66rem;background:'+cfg.bg+';color:'+cfg.c+';padding:3px 7px;border-radius:4px;font-weight:700;white-space:nowrap"><i class="fa-solid fa-'+cfg.ic+'"></i> '+cfg.label+'</span>';
 }
@@ -2356,7 +2364,7 @@ function efektivitasBadge(status){
   status=status||'Belum Dilaksanakan';
   var cfg={
     'Belum Dilaksanakan':{bg:'#f3f4f6',c:'#374151',ic:'hourglass-half',label:'Belum Dilaksanakan'},
-    'Dalam Proses':{bg:'#dbeafe',c:'#1e40af',ic:'spinner',label:'Dalam Proses'},
+    'Dalam Proses':{bg:'#faf2df',c:'#906c19',ic:'spinner',label:'Dalam Proses'},
     'Sudah Dilaksanakan - Efektif':{bg:'#dcfce7',c:'#166534',ic:'circle-check',label:'Efektif'},
     'Sudah Dilaksanakan - Belum Efektif':{bg:'#fee2e2',c:'#991b1b',ic:'circle-xmark',label:'Belum Efektif'},
     'Sudah Dilaksanakan - Efektivitas Belum Dapat Diukur':{bg:'#fef3c7',c:'#92400e',ic:'circle-question',label:'Belum Dapat Diukur'}
@@ -2995,7 +3003,7 @@ function render3c(rows){
   order.forEach(function(key){
     var g=groups[key];
     html+='<div style="margin-bottom:12px">';
-    html+='<div style="background:linear-gradient(135deg,#1a3a5c,#1e4976);color:#fff;padding:8px 13px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">';
+    html+='<div style="background:linear-gradient(135deg,#5c481a,#765c1e);color:#fff;padding:8px 13px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">';
     if(g.namaPrg)html+='<span style="font-size:.63rem;opacity:.7">'+esc(g.namaPrg)+(g.namaKeg?' &rsaquo; '+esc(g.namaKeg):'')+' &rsaquo;</span>';
     html+='<span style="font-weight:700;font-size:.77rem">'+esc(g.namaSub)+'</span>';
     html+='<span style="margin-left:auto;font-size:.65rem;opacity:.7">'+g.rows.length+' risiko</span>';
@@ -3040,7 +3048,7 @@ function renderF5(rows){
       var w=S(r[18]).toLowerCase()||'biru';
       var tk=S(r[27])||(r[3]==='Strategis'?'RSO':'ROO');
       var tkLabel={RSP:'RSP - Strategis Pemda',RSO:'RSO - Strategis OPD',ROO:'ROO - Operasional OPD'}[tk]||tk;
-      var tkColor={RSP:'#fee2e2;color:#991b1b',RSO:'#dbeafe;color:#1e40af',ROO:'#fef3c7;color:#92400e'}[tk]||'#e5e7eb;color:#374151';
+      var tkColor={RSP:'#fee2e2;color:#991b1b',RSO:'#faf2df;color:#906c19',ROO:'#fef3c7;color:#92400e'}[tk]||'#e5e7eb;color:#374151';
       var jb='<span style="font-size:.64rem;background:'+tkColor+';padding:2px 5px;border-radius:3px;font-weight:700" title="'+tkLabel+'">'+tk+'</span>';
       h+='<tr>';
       h+='<td style="text-align:center">'+(i+1)+'</td><td>'+jb+'</td>';
@@ -3145,7 +3153,7 @@ function linkBuktiTombol(link){
   if(!l||l==='-')return '<span style="color:var(--mut);font-size:.65rem;font-style:italic">belum ada</span>';
   var href=l;
   if(!/^https?:\/\//i.test(href)) href='https://'+href;
-  return '<a href="'+esc(href)+'" target="_blank" rel="noopener" class="bsc bsm" style="border-color:#0891b2;color:#0891b2;text-decoration:none;display:inline-flex;align-items:center;gap:4px" title="'+esc(l)+'"><i class="fa-solid fa-link"></i> Buka</a>';
+  return '<a href="'+esc(href)+'" target="_blank" rel="noopener" class="bsc bsm" style="border-color:#856313;color:#856313;text-decoration:none;display:inline-flex;align-items:center;gap:4px" title="'+esc(l)+'"><i class="fa-solid fa-link"></i> Buka</a>';
 }
 function renderF7(rows){
   // Risiko dianggap TIDAK PRIORITAS (turun dari daftar "Perlu RTP") HANYA
@@ -3200,13 +3208,13 @@ function renderF7(rows){
       h+='<td class="cs '+w+'">'+esc(r[13])+'</td>';
       h+='<td style="text-align:center;font-size:.67rem;font-weight:700;color:'+sc+'">'+esc(st)+'</td>';
       h+='<td>'+efektivitasBadge(S(r[24]))
-        +(perluEvaluasiResmi(r)?'<br><span style="font-size:.6rem;color:#0891b2;font-weight:700;white-space:nowrap"><i class="fa-solid fa-arrow-right"></i> Perlu Evaluasi Risk Register</span>':'')
+        +(perluEvaluasiResmi(r)?'<br><span style="font-size:.6rem;color:#856313;font-weight:700;white-space:nowrap"><i class="fa-solid fa-arrow-right"></i> Perlu Evaluasi Risk Register</span>':'')
         +'</td>';
       h+='<td>'+linkBuktiTombol(r[28])+'</td>';
       h+='<td style="font-size:.67rem;color:var(--mut)">'+esc(r[17])+'</td>';
       h+='<td class="no-print"><div class="d-flex gap-1">'
         +'<button class="bp bsm" onclick="bukaMon(\''+idM+'\','+(parseInt(r[11])||3)+','+(parseInt(r[12])||3)+',\''+escQ(r[16])+'\',\''+escQ(r[17]||'')+'\')" title="Perbarui Status Pelaksanaan RTP"><i class="fa-solid fa-pen"></i></button>'
-        +'<button class="bsc bsm" style="border-color:#0891b2;color:#0891b2" onclick="bukaForm10(\''+idM+'\')" title="Pencatatan Kejadian Risiko & Status Efektivitas RTP (Form 10)"><i class="fa-solid fa-clipboard-check"></i></button>'
+        +'<button class="bsc bsm" style="border-color:#856313;color:#856313" onclick="bukaForm10(\''+idM+'\')" title="Pencatatan Kejadian Risiko & Status Efektivitas RTP (Form 10)"><i class="fa-solid fa-clipboard-check"></i></button>'
         +'<button class="bsc bsm" style="border-color:#7c3aed;color:#7c3aed" onclick="bukaEvalDari(\''+escQ(r[1])+'\')" title="Evaluasi Risk Register (resmi menilai ulang & mengesahkan turunnya skor)"><i class="fa-solid fa-arrows-rotate"></i></button>'
         +'<button class="bsc bsm" style="border-color:#0d9488;color:#0d9488" onclick="bukaRiwayatLintasTahun(\''+escQ(r[1])+'\')" title="Lihat Riwayat Lintas Tahun"><i class="fa-solid fa-timeline"></i></button>'
         +'<button class="bsc bsm" style="border-color:#dc2626;color:#dc2626" onclick="bukaTerimaResidual(\''+escQ(r[1])+'\')" title="Terima sebagai Risiko Residual Tinggi"><i class="fa-solid fa-flag-checkered"></i></button>'
@@ -3236,7 +3244,7 @@ function renderF7(rows){
       h2+='<td style="font-size:.67rem;color:var(--mut)">'+esc(r[17])+'</td>';
       h2+='<td class="no-print"><div class="d-flex gap-1">'
         +'<button class="bp bsm" onclick="bukaMon(\''+idM+'\','+(parseInt(r[11])||3)+','+(parseInt(r[12])||3)+',\''+escQ(r[16])+'\',\''+escQ(r[17]||'')+'\')" title="Perbarui Status Pelaksanaan RTP"><i class="fa-solid fa-pen"></i></button>'
-        +'<button class="bsc bsm" style="border-color:#0891b2;color:#0891b2" onclick="bukaForm10(\''+idM+'\')" title="Pencatatan Kejadian Risiko & Status Efektivitas RTP (Form 10)"><i class="fa-solid fa-clipboard-check"></i></button>'
+        +'<button class="bsc bsm" style="border-color:#856313;color:#856313" onclick="bukaForm10(\''+idM+'\')" title="Pencatatan Kejadian Risiko & Status Efektivitas RTP (Form 10)"><i class="fa-solid fa-clipboard-check"></i></button>'
         +'<button class="bsc bsm" style="border-color:#0d9488;color:#0d9488" onclick="bukaRiwayatLintasTahun(\''+escQ(r[1])+'\')" title="Lihat Riwayat Lintas Tahun"><i class="fa-solid fa-timeline"></i></button>'
         +(USER&&USER.role==='Admin'?'<button class="bd bsm" onclick="doHapusRisiko(\''+escQ(r[1])+'\')" title="Hapus Risiko Ini dari Register"><i class="fa-solid fa-trash"></i></button>':'')
         +'</div></td>';
@@ -3837,7 +3845,7 @@ function tambahBarisSasaran(nilaiSasaran,daftarIndikator){
   var indSubHtml='<div id="sasaran-ind-list-'+n+'"></div>';
 
   div.innerHTML=
-    '<div style="border:1.5px solid var(--bdr);border-radius:8px;padding:10px 13px;margin-bottom:8px;background:#f8fafc">'
+    '<div style="border:1.5px solid var(--bdr);border-radius:8px;padding:10px 13px;margin-bottom:8px;background:#fcfbf8">'
     +'<div class="d-flex gap-2 align-items-start">'
     +'<div style="flex:0 0 30px;text-align:center;padding-top:8px">'
     +'<span style="font-weight:800;color:var(--nv2);font-size:.82rem">S'+n+'</span></div>'
@@ -4488,15 +4496,15 @@ function renderRiwayatTimeline(chain){
   var h='';
   chain.forEach(function(th,ti){
     var w=S(th.warnaAwal).toLowerCase()||'biru';
-    h+='<div style="border-left:3px solid '+(th.isCurrent?'#0d9488':'#cbd5e1')+';padding:2px 0 14px 16px;position:relative;margin-left:6px">';
-    h+='<div style="position:absolute;left:-9px;top:2px;width:15px;height:15px;border-radius:50%;background:'+(th.isCurrent?'#0d9488':'#cbd5e1')+';border:2px solid #fff"></div>';
+    h+='<div style="border-left:3px solid '+(th.isCurrent?'#0d9488':'#e1dacb')+';padding:2px 0 14px 16px;position:relative;margin-left:6px">';
+    h+='<div style="position:absolute;left:-9px;top:2px;width:15px;height:15px;border-radius:50%;background:'+(th.isCurrent?'#0d9488':'#e1dacb')+';border:2px solid #fff"></div>';
     h+='<div style="font-weight:800;font-size:.85rem;color:var(--nv);margin-bottom:2px">Tahun '+esc(th.tahun)+' &mdash; '+kchip(th.kode)+(th.isCurrent?' <span style="font-size:.62rem;background:#ccfbf1;color:#0d9488;padding:1px 7px;border-radius:8px;font-weight:700">SEDANG DILIHAT</span>':'')+'</div>';
     h+='<div style="font-size:.72rem;color:var(--mut);margin-bottom:6px">Skor awal tahun ini: <b class="cs '+w+'" style="display:inline-block;padding:1px 8px;border-radius:5px">'+esc(th.skorAwal)+'</b> ('+esc(th.tingkatAwal)+') &mdash; Status: '+esc(th.statusSiklus)+'</div>';
     if(!th.evaluasi.length){
       h+='<div style="font-size:.7rem;color:var(--mut);font-style:italic;padding:4px 0">Belum ada siklus evaluasi tercatat di tahun ini.</div>';
     } else {
       th.evaluasi.forEach(function(ev,ei){
-        h+='<div style="background:#f8fafc;border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:.71rem">';
+        h+='<div style="background:#fcfbf8;border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:.71rem">';
         h+='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">'
           +'<b>Evaluasi #'+(ei+1)+' &mdash; '+esc(ev.jenisEval)+'</b>'
           +'<span style="color:var(--mut)">'+esc(ev.tgl)+'</span></div>';
@@ -4803,7 +4811,7 @@ function renderDashboard(strategis, operasional, programHirarki){
       var w=warnaSkor(rata);
       var pct=Math.round((rata/25)*100);
       prgHtml+=
-        '<div style="padding:10px 12px;border:1px solid var(--bdr);border-radius:8px;margin-bottom:8px;background:#fafbfc">'
+        '<div style="padding:10px 12px;border:1px solid var(--bdr);border-radius:8px;margin-bottom:8px;background:#fcfbfa">'
         +'<div style="display:flex;align-items:center;gap:10px">'
         +'<span style="flex:0 0 28px;text-align:center;font-weight:800;color:var(--mut);font-size:.72rem">#'+(idx+1)+'</span>'
         +'<div style="flex:1;min-width:0">'
@@ -4863,8 +4871,8 @@ function renderMtr(){
   var h='';
   [5,4,3,2,1].forEach(function(k,ki){
     h+='<tr>';
-    if(ki===0)h+='<th rowspan="5" style="border:1px solid #ddd;writing-mode:vertical-lr;text-align:center;padding:6px;background:#e8f0fb;font-size:.69rem">Tingkat Kemungkinan</th>';
-    h+='<td style="border:1px solid #ddd;padding:5px 8px;background:#f8fafc;font-size:.68rem;white-space:nowrap">'+lb[ki]+'</td>';
+    if(ki===0)h+='<th rowspan="5" style="border:1px solid #ddd;writing-mode:vertical-lr;text-align:center;padding:6px;background:#fbf5e8;font-size:.69rem">Tingkat Kemungkinan</th>';
+    h+='<td style="border:1px solid #ddd;padding:5px 8px;background:#fcfbf8;font-size:.68rem;white-space:nowrap">'+lb[ki]+'</td>';
     [1,2,3,4,5].forEach(function(d){
       var s=MX[k][d],cl=cf(s);
       h+='<td style="border:1px solid #ddd;padding:5px;text-align:center;background:'+cl.bg+';color:'+cl.c+';font-weight:800;font-size:.8rem">'+s+'</td>';
@@ -4880,15 +4888,15 @@ function renderMtr(){
 var CSS_P=[
   '@page{size:A4 landscape;margin:12mm 10mm 20mm 10mm}',
   'body{font-family:Arial,sans-serif;font-size:8.5px;margin:0;color:#111}',
-  '.hdr{text-align:center;margin-bottom:8px;border-bottom:2px solid #0d2137;padding-bottom:6px}',
-  '.hdr h2{font-size:11px;margin:0;color:#0d2137;font-weight:bold}',
+  '.hdr{text-align:center;margin-bottom:8px;border-bottom:2px solid #372a0d;padding-bottom:6px}',
+  '.hdr h2{font-size:11px;margin:0;color:#372a0d;font-weight:bold}',
   '.hdr h3{font-size:9.5px;margin:2px 0}.hdr p{font-size:7.5px;color:#555}',
   'table{width:100%;border-collapse:collapse;margin-top:6px}',
-  'th{background:#0d2137!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:3px 4px;font-size:7px;border:1px solid #1e4976;text-align:center;font-weight:bold}',
+  'th{background:#372a0d!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:3px 4px;font-size:7px;border:1px solid #765c1e;text-align:center;font-weight:bold}',
   'td{padding:3px 4px;border:1px solid #ccc;font-size:8px;vertical-align:top;line-height:1.4}',
-  'tr:nth-child(even) td{background:#f8fafc;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
+  'tr:nth-child(even) td{background:#fcfbf8;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
   /* Group header row (e.g. I. Risiko Strategis) */
-  '.gh td{background:#e8eff6!important;font-weight:bold;font-size:8px;color:#0d2137;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
+  '.gh td{background:#f6f2e8!important;font-weight:bold;font-size:8px;color:#372a0d;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
   '.cs{text-align:center;font-weight:bold}',
   '.merah{background:#c0392b!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
   '.orange{background:#e67e22!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
@@ -4896,8 +4904,8 @@ var CSS_P=[
   '.hijau{background:#27ae60!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
   '.biru{background:#2980b9!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
   '.zona,.kc{display:inline-block;border-radius:3px;padding:1px 4px;font-size:7px;font-weight:700}',
-  '.zm{background:#fdecea;color:#8b1e17}.zo{background:#fef3e2;color:#8a4b00}.zk{background:#fefce8;color:#7a5f00}.zh{background:#eafaf1;color:#1a6e3d}.zb{background:#e8f4fd;color:#1a4e7a}',
-  '.kc{background:#f0f4f8;border:1px solid #d0dae5;font-family:monospace}',
+  '.zm{background:#fdecea;color:#8b1e17}.zo{background:#fef3e2;color:#8a4b00}.zk{background:#fefce8;color:#7a5f00}.zh{background:#eafaf1;color:#1a6e3d}.zb{background:#fcf6e9;color:#7a5d1a}',
+  '.kc{background:#f8f6f0;border:1px solid #e5dfd0;font-family:monospace}',
   /* Blok tanda tangan */
   '.ttd-block{page-break-inside:avoid;margin-top:24px;overflow:hidden}',
   '.ttd-inner{float:right;text-align:center;width:260px;font-size:8.5px;line-height:1.8;font-family:Arial,sans-serif}',
@@ -5085,7 +5093,7 @@ function nilaiRisikoTd(r){
   var d=parseInt(r[15])||0, k=parseInt(r[16])||0, skor=parseInt(r[17])||0;
   var warna=S(r[18]).toLowerCase()||'biru';
   var tingkat=S(r[20])||'-';
-  var hex=WARNA_HEX[warna]||'#2563EB';
+  var hex=WARNA_HEX[warna]||'#c3911c';
   return '<td style="text-align:center;font-weight:bold">'+(k||'-')+'</td>'
     +'<td style="text-align:center;font-weight:bold">'+(d||'-')+'</td>'
     +'<td style="text-align:center;font-weight:bold;background:'+hex+'22;color:'+hex+'">'+(skor||'-')+'</td>'
@@ -5179,7 +5187,7 @@ function bangunTabelForm3a(rows){
     tb+='<tr class="gh"><td colspan="15" style="padding:3px 6px">Program: '+esc(pKey)+'</td></tr>';
     (kegOrder[pKey]||[]).forEach(function(kKey){
       var keg=kKey.split('|||')[1];
-      tb+='<tr style="background:#f0f4f8"><td colspan="15" style="padding:2px 6px 2px 16px;font-style:italic;font-size:6.5px;color:#333">&nbsp;&rarr; Kegiatan: '+esc(keg)+'</td></tr>';
+      tb+='<tr style="background:#f8f6f0"><td colspan="15" style="padding:2px 6px 2px 16px;font-style:italic;font-size:6.5px;color:#333">&nbsp;&rarr; Kegiatan: '+esc(keg)+'</td></tr>';
       (subOrder[kKey]||[]).forEach(function(sKey){
         var sub=sKey.split('|||')[2];
         var subRows=tree[sKey];
@@ -5190,7 +5198,7 @@ function bangunTabelForm3a(rows){
           tb+='<tr>';
           tb+='<td class="cs">'+noGlobal+'</td>';
           if(first){
-            tb+='<td rowspan="'+rowspan+'" style="font-size:7px;background:#fafbff;padding:3px 4px">'
+            tb+='<td rowspan="'+rowspan+'" style="font-size:7px;background:#fefdfb;padding:3px 4px">'
               +'<span style="font-size:6px;color:#888;display:block">Sub Kegiatan:</span>'
               +esc(sub)+'</td>';
             first=false;
@@ -6137,8 +6145,8 @@ function renderAdminMatriksHeatmap(){
   var h='';
   [5,4,3,2,1].forEach(function(k,ki){
     h+='<tr>';
-    if(ki===0)h+='<th rowspan="5" style="border:1px solid #ddd;writing-mode:vertical-lr;text-align:center;padding:6px;background:#e8f0fb;font-size:.69rem">Tingkat Kemungkinan</th>';
-    h+='<td style="border:1px solid #ddd;padding:5px 8px;background:#f8fafc;font-size:.68rem;white-space:nowrap">'+lb[ki]+'</td>';
+    if(ki===0)h+='<th rowspan="5" style="border:1px solid #ddd;writing-mode:vertical-lr;text-align:center;padding:6px;background:#fbf5e8;font-size:.69rem">Tingkat Kemungkinan</th>';
+    h+='<td style="border:1px solid #ddd;padding:5px 8px;background:#fcfbf8;font-size:.68rem;white-space:nowrap">'+lb[ki]+'</td>';
     [1,2,3,4,5].forEach(function(d){
       var s=(typeof MX!=='undefined'&&MX[k])?MX[k][d]:(k*d);
       var cl=cf(s);
@@ -6226,7 +6234,7 @@ function renderAdminUser(rows){
   tb.innerHTML=rows.map(function(r,i){
     var roleBadge=r.role==='Admin'
       ? '<span style="font-size:.64rem;background:#ffedd5;color:#9a3412;padding:3px 7px;border-radius:4px;font-weight:700"><i class="fa-solid fa-shield-halved"></i> Admin</span>'
-      : '<span style="font-size:.64rem;background:#dbeafe;color:#1e40af;padding:3px 7px;border-radius:4px;font-weight:700"><i class="fa-solid fa-building"></i> OPD</span>';
+      : '<span style="font-size:.64rem;background:#faf2df;color:#906c19;padding:3px 7px;border-radius:4px;font-weight:700"><i class="fa-solid fa-building"></i> OPD</span>';
     return '<tr><td class="cs">'+(i+1)+'</td>'
       +'<td style="font-weight:700;font-size:.76rem">'+esc(r.username)+(r.username===USER.username?' <span style="font-size:.6rem;color:var(--mut)">(Anda)</span>':'')+'</td>'
       +'<td style="font-size:.74rem">'+esc(r.opd||'-')+'</td>'
