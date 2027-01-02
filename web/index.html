@@ -5,10 +5,13 @@
 <script src="gas-shim.js"></script>
 <base target="_top">
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    SISTEM RISIKO SPIP — Design System v3
@@ -17,35 +20,26 @@
 :root{
   --bg:#F9FAFB;--surface:#FFFFFF;--surf2:#F3F4F6;
   --bdr:#E5E7EB;--bdr2:#D1D5DB;
-  --txt:#272011;--txt2:#374151;--mut:#6B7280;
-  --ac:#c3911c;--ac-h:#b08319;--ac-s:#fdf9f1;--ac-b:#f7e8c6;
+  --txt:#0b1b33;--txt2:#374151;--mut:#6B7280;
+  --ac:#b8912f;--ac-h:#b08319;--ac-s:#fdf9f1;--ac-b:#f7e8c6;
   --red:#DC2626;--red-s:#FEF2F2;--red-b:#FECACA;
   --ora:#D97706;--ora-s:#FFFBEB;--ora-b:#FDE68A;
   --yel:#CA8A04;--yel-s:#FEFCE8;--yel-b:#FEF08A;
   --grn:#16A34A;--grn-s:#F0FDF4;--grn-b:#BBF7D0;
   --blu:#2563EB;--blu-s:#EFF6FF;--blu-b:#BFDBFE;
-  --pur:#7C3AED;
-  --sb-bg:#272011;--sb-txt:rgba(255,255,255,.75);--sb-txt-m:rgba(255,255,255,.4);
-  --sb-hover:rgba(255,255,255,.07);--sb-active:rgba(255,255,255,.11);--sb-ac:#dba31f;
+  --pur:#1f4e8c;
+  --sb-bg:#0b1b33;--sb-txt:rgba(255,255,255,.75);--sb-txt-m:rgba(255,255,255,.4);
+  --sb-hover:rgba(255,255,255,.07);--sb-active:rgba(255,255,255,.11);--sb-ac:#e0bd68;
   --sw:220px;--r:8px;--r-sm:6px;--r-lg:12px;
   --card:#FFFFFF;
-  --nv:#272011;--nv2:#c3911c;--nv3:#b08319;
+  --nv:#0b1b33;--nv2:#b8912f;--nv3:#b08319;
   --gold:#F59E0B;--gold2:#FBBF24;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);font-family:'Inter',sans-serif;font-size:.83rem;color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
 
 /* LOGIN */
-.lp{height:100vh;width:100vw;background:radial-gradient(ellipse 900px 700px at 78% 15%,rgba(113,84,16,.22) 0%,transparent 60%),radial-gradient(ellipse 800px 800px at 10% 90%,rgba(71,53,10,.35) 0%,transparent 60%),radial-gradient(ellipse 600px 600px at 92% 88%,rgba(195,145,28,.14) 0%,transparent 62%),linear-gradient(160deg,#161106 0%,#261e0a 45%,#100d05 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:16px}
-.lp::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(218,162,31,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(218,162,31,.055) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 0%,transparent 78%);animation:gridDrift 26s linear infinite}
-@keyframes gridDrift{0%{background-position:0 0,0 0}100%{background-position:88px 44px,88px 44px}}
-.lp-particles{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.pdot{position:absolute;border-radius:50%;background:#f3deae;box-shadow:0 0 6px 1px rgba(243,222,174,.8);opacity:0;animation:pdotTwinkle ease-in-out infinite}
-@keyframes pdotTwinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--peak,.8);transform:scale(1)}}
-.lp-bolts{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9;mix-blend-mode:screen;pointer-events:none}
-.lp-bolts .bl{stroke:#c3911c;stroke-linecap:round;fill:none;opacity:.35;animation:boltPulse 4.2s ease-in-out infinite}
-@keyframes boltPulse{0%,100%{opacity:.18;stroke:#765711}45%{opacity:1;stroke:#f3deae}55%{opacity:1;stroke:#f3deae}}
-.lp-wrap{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(28px,4vw,70px);max-width:1240px;width:100%;max-height:100%;flex-wrap:wrap}
+.lp{height:100vh;width:100vw;background:radial-gradient(ellipse 900px 700px at 78% 15%,rgba(113,84,16,.22) 0%,transparent 60%),radial-gradient(ellipse 800px 800px at 10% 90%,rgba(71,53,10,.35) 0%,transparent 60%),radial-gradient(ellipse 600px 600px at 92% 88%,rgba(195,145,28,.14) 0%,transparent 62%),linear-gradient(160deg,#081427 0%,#0b1b33 45%,#050d1b 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:16px}
 .lcard{background:rgba(36,28,11,.62);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(227,178,61,.22);border-radius:20px;width:380px;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 44px rgba(195,145,28,.10),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden;flex-shrink:0}
 .lcard::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(227,178,61,.85),transparent)}
 .lch{padding:18px 30px 0;text-align:center}
@@ -68,7 +62,7 @@ body{background:var(--bg);font-family:'Inter',sans-serif;font-size:.83rem;color:
 .lrow label{color:#d4cbb6;display:flex;align-items:center;gap:6px;cursor:pointer}
 .lrow a{color:#daa21f;font-weight:600;text-decoration:none}
 .lrow a:hover{text-decoration:underline}
-.btn-login{background:linear-gradient(135deg,#c3911c,#765711);color:#fff;border:none;border-radius:10px;padding:12px;width:100%;font-weight:700;font-size:.84rem;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.18s;box-shadow:0 10px 24px rgba(177,132,25,.4)}
+.btn-login{background:linear-gradient(135deg,#b8912f,#765711);color:#fff;border:none;border-radius:10px;padding:12px;width:100%;font-weight:700;font-size:.84rem;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.18s;box-shadow:0 10px 24px rgba(177,132,25,.4)}
 .btn-login:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn-login:active{transform:none}
 .ldiv{display:flex;align-items:center;gap:10px;margin:20px 0 14px;color:#4a5a72;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .ldiv::before,.ldiv::after{content:'';flex:1;height:1px;background:rgba(148,163,184,.18)}
@@ -77,34 +71,6 @@ body{background:var(--bg);font-family:'Inter',sans-serif;font-size:.83rem;color:
 .lbio-ic:hover{background:rgba(218,162,31,.1);box-shadow:0 0 0 6px rgba(218,162,31,.08)}
 .lbio span{color:#5b6b81;font-size:.68rem}
 .ae{background:rgba(220,38,38,.14);border:1px solid rgba(248,113,113,.4);border-radius:10px;padding:9px 12px;font-size:.72rem;color:#fca5a5;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.lp-hero{position:relative;width:clamp(300px,42vw,420px);height:clamp(380px,74vh,540px);max-width:92vw;flex-shrink:0}
-.rk-wrap{background:rgba(30,24,9,.4);border:1px solid rgba(227,178,61,.14);border-radius:16px;padding:6px}
-.rk-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.rk-conn{stroke:#daa21f;stroke-width:1.6;stroke-dasharray:4 3;opacity:.75;animation:rkFlow 1.6s linear infinite,rkPulse 2.8s ease-in-out infinite}
-.rk-flow{stroke:#e3b23d;stroke-width:2;opacity:.9}
-.rk-loop{stroke:#c3911c;stroke-width:1.8;stroke-dasharray:5 4;fill:none;opacity:.7;animation:rkFlow 2.4s linear infinite,rkPulse 3.2s ease-in-out infinite}
-@keyframes rkFlow{to{stroke-dashoffset:-40}}
-@keyframes rkPulse{0%,100%{opacity:.45}50%{opacity:1}}
-.rk-title{position:absolute;left:4.5%;top:2.5%;width:90.9%;height:5.7%;background:linear-gradient(135deg,#715410,#423109);border:1px solid rgba(227,178,61,.4);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fdfaf2;font-weight:800;font-size:clamp(.62rem,2.6vh,.82rem);letter-spacing:.03em;text-align:center;z-index:2;box-shadow:0 0 18px rgba(195,145,28,.2)}
-.rk-bar{position:absolute;top:11.8%;width:10.5%;height:77.5%;border-radius:8px;display:flex;align-items:center;justify-content:center;z-index:2;background:linear-gradient(180deg,rgba(45,212,191,.35),rgba(13,148,136,.35));border:1px solid rgba(94,234,212,.5);box-shadow:0 0 16px rgba(45,212,191,.22);animation:rkBarGlow 3.4s ease-in-out infinite}
-.rk-bar-l{left:4.5%}
-.rk-bar-r{left:85%}
-.rk-bar span{writing-mode:vertical-rl;transform:rotate(180deg);color:#d1fae5;font-weight:700;font-size:clamp(.5rem,1.9vh,.66rem);letter-spacing:.06em;white-space:nowrap}
-@keyframes rkBarGlow{0%,100%{box-shadow:0 0 12px rgba(45,212,191,.15)}50%{box-shadow:0 0 24px rgba(45,212,191,.4)}}
-.rk-box{position:absolute;border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:2;color:#fcfbf8;font-weight:700;font-size:clamp(.5rem,1.85vh,.66rem);line-height:1.25;padding:3px 8px}
-.rk-box-gray{left:21.8%;top:14.3%;width:56.4%;height:8.9%;background:rgba(100,116,139,.3);border:1px solid rgba(225,218,203,.4);animation:rkBoxGlow 3.6s ease-in-out infinite}
-.rk-box-blue{left:24.1%;width:51.8%;height:7.9%;background:rgba(218,162,31,.22);border:1px solid rgba(227,178,61,.5);animation:rkBoxGlow 3.6s ease-in-out infinite}
-.rk-b1{top:30.7%;animation-delay:.3s}
-.rk-b2{top:42.9%;animation-delay:.9s}
-.rk-b3{top:55%;animation-delay:1.5s}
-.rk-box-yellow{left:21.8%;top:75%;width:56.4%;height:8.9%;background:rgba(251,191,36,.22);border:1px solid rgba(253,224,71,.55);animation:rkBoxGlow 3.6s ease-in-out infinite;animation-delay:2.1s}
-@keyframes rkBoxGlow{0%,100%{box-shadow:0 0 0 rgba(227,178,61,0)}50%{box-shadow:0 0 16px rgba(227,178,61,.4)}}
-.rk-group{position:absolute;left:19.5%;top:26.8%;width:60.9%;height:44.6%;border:1px dashed rgba(227,178,61,.4);border-radius:8px;z-index:1}
-.rk-group-label{position:absolute;top:-9px;left:8px;background:#261e0a;padding:0 6px;color:#eed08b;font-size:clamp(.5rem,1.7vh,.62rem);font-weight:700}
-.rk-caption{position:absolute;left:4.5%;top:92.8%;color:#64748b;font-size:clamp(.48rem,1.5vh,.58rem);font-style:italic;z-index:2}
-@media(prefers-reduced-motion:reduce){.rk-conn,.rk-loop,.rk-bar,.rk-box,.lp::before,.pdot,.lp-bolts .bl{animation:none}}
-.lp-wrap{row-gap:32px}
-@media(max-width:620px){.lp-hero{display:none}}
 @media(max-width:900px){.lcard{max-width:92vw}}
 @media(max-width:900px){.sb{display:none}.main{padding:12px}}
 
@@ -119,7 +85,7 @@ body{background:var(--bg);font-family:'Inter',sans-serif;font-size:.83rem;color:
 .yr-select:hover{background:rgba(219,163,31,.22)}
 .yr-select i{font-size:.66rem;color:#e3b039}
 .yr-select select{background:transparent;border:none;color:#f1d89f;font-size:.75rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;outline:none;padding:1px 2px}
-.yr-select select option{background:#37301f;color:#fff}
+.yr-select select option{background:#15294a;color:#fff}
 .btn-out{background:transparent;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65);border-radius:var(--r-sm);padding:4px 10px;font-size:.7rem;cursor:pointer;transition:.18s}
 .btn-out:hover{background:rgba(255,255,255,.08);color:#fff}
 
@@ -165,7 +131,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 .sipd-head-txt{font-weight:600;font-size:.78rem}
 .prog-row{border-bottom:1px solid var(--bdr)}
 .prog-hdr{background:var(--surf2);padding:9px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;transition:.12s}
-.prog-hdr:hover{background:#f4f2ec}
+.prog-hdr:hover{background:#eef1f6}
 .prog-badge{background:var(--ac);color:#fff;border-radius:4px;padding:1px 7px;font-size:.62rem;font-weight:700;flex-shrink:0}
 .prog-name{font-weight:600;font-size:.78rem;color:var(--txt);flex:1}
 .prog-arrow{color:var(--mut);font-size:.66rem;transition:transform .18s;flex-shrink:0}
@@ -200,7 +166,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 .bs{background:var(--grn);color:#fff}.bs:hover{filter:brightness(1.1)}
 .bw{background:var(--ora);color:#fff}.bw:hover{filter:brightness(1.1)}
 .bd{background:var(--red);color:#fff}.bd:hover{filter:brightness(1.1)}
-.bpur{background:var(--pur);color:#fff}.bpur:hover{background:#6D28D9}
+.bpur{background:var(--pur);color:#fff}.bpur:hover{background:#163a6b}
 .bsc{background:var(--surface);color:var(--txt2);border:1.5px solid var(--bdr2)}.bsc:hover{background:var(--surf2)}
 .bsm{padding:5px 10px;font-size:.69rem;border-radius:5px}
 
@@ -208,7 +174,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 .tw{background:var(--surface);border-radius:var(--r);border:1px solid var(--bdr);overflow:hidden}
 .tbl{width:100%;border-collapse:collapse;font-size:.74rem}
 .tbl th{background:var(--sb-bg);color:rgba(255,255,255,.85);padding:7px 8px;font-weight:600;font-size:.66rem;text-align:center;white-space:nowrap}
-.tbl th.sub{background:#37301f;font-size:.63px;font-weight:500}
+.tbl th.sub{background:#15294a;font-size:.63px;font-weight:500}
 .tbl td{padding:6px 8px;border-bottom:1px solid var(--bdr);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:none}.tbl tr:hover td{background:var(--surf2)}
 .cs{text-align:center;font-weight:800;font-size:.84rem;min-width:32px}
@@ -238,17 +204,16 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 .ti.inf{background:var(--ac-s);color:#906c19;border-color:var(--ac-b)}
 @keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
 .hidden{display:none!important}
-#sb-admin .si.active::before{background:#A78BFA}
-#sb-admin .si.active{background:rgba(124,58,237,.15)}
-#sb-admin .si:hover{background:rgba(124,58,237,.08)}
+#sb-admin .si.active::before{background:#d9b45a}
+#sb-admin .si.active{background:rgba(201,162,74,.15)}
+#sb-admin .si:hover{background:rgba(201,162,74,.08)}
 @media(max-width:900px){.sb{display:none}.main{padding:12px}}
 @media print{.topbar,.sbar,.sb,.no-print,.lov,.tc{display:none!important}.layout{display:block}.main{padding:0}}
 </style>
 <style>
 /* Sampul halaman login: latar penuh, kotak login transparan */
 .lp{background:#0b0906!important;overflow:auto}
-.lp .lp-bolts,.lp .lp-particles,.lp .lp-hero{display:none!important}
-.lp::before{content:'';position:fixed;inset:0;background:url(sampul.jpg) center top/cover no-repeat;-webkit-mask:none;mask:none;opacity:1;animation:none;filter:brightness(.7)}
+.lp::before{content:'';position:fixed;inset:0;background:url(sampul.webp) center top/cover no-repeat;-webkit-mask:none;mask:none;opacity:1;animation:none;filter:brightness(.7)}
 .lp .lcard{background:rgba(10,8,5,.34);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-color:rgba(242,205,108,.55)}
 .lp .lcard::before{background:linear-gradient(90deg,transparent,#f2cd6c,transparent)}
 .lp .lcard .fi,.lp .lcard input{background-color:rgba(0,0,0,.35)}
@@ -256,17 +221,80 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 @media (min-width:901px) and (min-aspect-ratio:5/4){
   .lp{justify-content:flex-end}
   .lp .lcard .lwelcome-sub,.lp .lcard .fl{color:#e5e7eb!important}
-  .lp::before{background:url(latar.jpg) left center/cover no-repeat;filter:none}
+  .lp::before{background:url(latar.webp) left center/cover no-repeat;filter:none}
   .lp .lp-wrap{width:auto;margin-right:5vw}
 }
 </style>
 <style>
-/* Tema emas */
-:root{--ac:#8f6410;--ac-h:#74500b;--ac-s:#fbf6e6;--ac-b:#e8d294;--sb-bg:#14100a;--sb-ac:#d9ab3f;--nv:#14100a;--nv2:#8f6410;--nv3:#74500b;--bg:#fbfaf6}
-.btn-primary{--bs-btn-bg:#8f6410;--bs-btn-border-color:#8f6410;--bs-btn-hover-bg:#74500b;--bs-btn-hover-border-color:#74500b;--bs-btn-active-bg:#74500b}
-.lp .lcard button,.lp .lcard .btn-login{background:linear-gradient(135deg,#f6d77a,#c8952c)!important;color:#1c1405!important;text-shadow:none!important}
-.lp .lcard button *{color:#1c1405!important;text-shadow:none!important}
-.lp .lcard .fgrp button,.lp .lcard .fgrp button *{background:transparent!important;color:#e8d294!important}
+/* ===== Tema Navy & Emas (mengikuti warna sampul) ===== */
+:root{
+  --ac:#8a6a1f;--ac-h:#6f5418;--ac-s:#faf5e8;--ac-b:#e6d3a0;
+  --sb-bg:#081427;--sb-ac:#e0bd68;--sb-txt:rgba(232,238,248,.76);--sb-txt-m:rgba(224,189,104,.72);
+  --nv:#081427;--nv2:#8a6a1f;--nv3:#6f5418;--pur:#14325c;
+  --bg:#f6f4ee;--surface:#fffefb;--surf2:#f3f0e8;--bdr:#e8e1d0;--bdr2:#d8cfba;
+  --txt:#0f1f38;--txt2:#33415a;--mut:#6a7388;
+  --gold:#d9b45a;--gold2:#f0d28a;--r:12px;--r-sm:8px;--r-lg:16px;
+  --serif:'Playfair Display',Georgia,serif;
+  --grad-gold:linear-gradient(135deg,#f6dc8f 0%,#d4ab4b 55%,#b58a2c 100%);
+  --grad-navy:linear-gradient(135deg,#0b1b33 0%,#15335e 100%);
+}
+body{background:radial-gradient(1200px 500px at 100% 0,#fbf3dc 0,transparent 60%),var(--bg);background-attachment:fixed}
+
+.topbar{height:60px;background:linear-gradient(90deg,#060f1f,#0d213f 55%,#081427);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#d9b45a 20%,#f6dc8f 50%,#d9b45a 80%,transparent) 1;padding:0 18px;gap:12px}
+.brand-logo{width:38px;height:38px;border-radius:10px;border:1px solid rgba(224,189,104,.55);box-shadow:0 0 18px rgba(217,180,90,.22);flex-shrink:0}
+.brand-nm{font-family:var(--serif);font-size:.95rem;color:#f6dc8f;letter-spacing:.01em}
+.brand-sb{color:rgba(232,238,248,.55)}
+.badge-opd,.btn-out{border-color:rgba(224,189,104,.3);color:#eef2f9}
+.btn-out:hover{background:rgba(224,189,104,.16)!important;color:#f6dc8f}
+.yr-select{background:rgba(224,189,104,.12);border-color:rgba(224,189,104,.42)}
+.yr-select select option{background:#0b1b33}
+.sbar{background:#0a1830;border-bottom:1px solid rgba(224,189,104,.18);padding:6px 18px}
+.sc{border-color:rgba(224,189,104,.18);background:rgba(255,255,255,.045);border-radius:20px;padding:3px 11px}
+.layout{min-height:calc(100vh - 100px)}
+
+.sb{background:linear-gradient(180deg,#081427 0%,#0b1d38 60%,#0a2233 100%);border-right:1px solid rgba(224,189,104,.22)}
+.sbl{color:var(--sb-txt-m)}
+.si{padding:8px 12px}
+.si .ico i{color:#d9b45a!important}
+#adm-opd-list .si .ico i{color:#5fbf8f!important}
+.si:hover,#sb-admin .si:hover{background:rgba(224,189,104,.09)}
+.si.active,#sb-admin .si.active{background:linear-gradient(90deg,rgba(217,180,90,.26),rgba(217,180,90,.05));color:#fbe9b5}
+.si.active::before,#sb-admin .si.active::before{background:var(--grad-gold)}
+hr.sd{border-top-color:rgba(224,189,104,.14)}
+
+.main{padding:24px 28px}
+.ph{border-bottom:1px solid var(--bdr);position:relative}
+.ph::after{content:'';position:absolute;left:0;bottom:-1px;width:72px;height:2px;background:var(--grad-gold)}
+.pt,.pt[style]{font-family:var(--serif);font-size:1.3rem;color:#0b1b33!important;letter-spacing:0}
+.pt i{color:#b8912f}
+.fc,.tw,.sipd-wrap,.ptc{box-shadow:0 1px 2px rgba(11,27,51,.04),0 8px 24px -14px rgba(11,27,51,.18)}
+.fct{color:#14325c}
+.sp{background:var(--surface)}
+.tbl th{background:#0f2546;color:#f4e3b0;border-bottom:2px solid #b8912f}
+.tbl th.sub{background:#1a365f}
+.tbl tr:hover td{background:#fbf6e9}
+.sipd-head,.mh{background:var(--grad-navy);border-bottom:2px solid #b8912f}
+.mh h6,.sipd-head-txt{font-family:var(--serif);color:#f6dc8f}
+.modal-content{box-shadow:0 30px 80px rgba(6,15,31,.35)}
+input.fi2:focus,select.fi2:focus,textarea.fi2:focus{box-shadow:0 0 0 3px rgba(217,180,90,.22)}
+
+.bp,.btn-primary{background:var(--grad-gold);color:#14213a;border:none}
+.bp:hover,.btn-primary:hover,.btn-primary:active{background:var(--grad-gold);filter:brightness(1.06);color:#0b1b33}
+.bpur{background:var(--grad-navy);color:#f6dc8f}.bpur:hover{background:var(--grad-navy);filter:brightness(1.2)}
+.spn{border-top-color:#b8912f}
+.lov{background:rgba(6,15,31,.55)}
+.lbx{border-color:var(--ac-b)}
+
+/* login */
+.lp{background:#060f1f!important}
+.lp .lcard{background:linear-gradient(160deg,rgba(8,20,39,.72),rgba(12,34,64,.58));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(224,189,104,.6)}
+.lp .lcard .lch-l3,.lp .lcard .lwelcome{font-family:var(--serif)}
+.lp .lcard .lch-l3{color:#f6dc8f;font-size:1.25rem}
+.lp .lcard .fi,.lp .lcard input{background-color:rgba(4,12,26,.55)}
+.lp .lcard button,.lp .lcard .btn-login{background:var(--grad-gold)!important;color:#0b1b33!important;text-shadow:none!important}
+.lp .lcard button *{color:#0b1b33!important;text-shadow:none!important}
+.lp .lcard .fgrp button,.lp .lcard .fgrp button *{background:transparent!important;color:#f0d28a!important}
+@media print{body{background:#fff}.ph::after{display:none}}
 </style>
 </head>
 <body>
@@ -274,301 +302,6 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 <div class="tc" id="tc"></div>
 
 <div id="pgL" class="lp">
-  <svg class="lp-bolts" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <filter id="boltGlow" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="3" result="blur1"/>
-        <feGaussianBlur stdDeviation="1" result="blur2"/>
-        <feMerge>
-          <feMergeNode in="blur1"/>
-          <feMergeNode in="blur2"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
-    </defs>
-    <g filter="url(#boltGlow)">
-<line x1="1370" y1="40" x2="1257.4" y2="105.0" stroke-width="2.4" class="bl" style="animation-delay:0.00s"/>
-<line x1="1257.4" y1="105.0" x2="1163.0" y2="121.3" stroke-width="2.06" class="bl" style="animation-delay:0.12s"/>
-<line x1="1163.0" y1="121.3" x2="1098.4" y2="109.4" stroke-width="1.71" class="bl" style="animation-delay:0.24s"/>
-<line x1="1098.4" y1="109.4" x2="1062.7" y2="88.8" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="1062.7" y1="88.8" x2="1046.4" y2="68.2" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1046.4" y1="68.2" x2="1044.9" y2="51.5" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1044.9" y1="51.5" x2="1050.1" y2="42.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1046.4" y1="68.2" x2="1028.2" y2="61.3" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1028.2" y1="61.3" x2="1020.5" y2="50.4" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1062.7" y1="88.8" x2="1033.8" y2="86.9" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1033.8" y1="86.9" x2="1019.4" y2="74.1" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1019.4" y1="74.1" x2="1015.1" y2="60.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1033.8" y1="86.9" x2="1017.6" y2="99.5" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1017.6" y1="99.5" x2="1002.8" y2="100.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1098.4" y1="109.4" x2="1057.6" y2="117.2" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="1057.6" y1="117.2" x2="1029.7" y2="106.1" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1029.7" y1="106.1" x2="1016.8" y2="87.6" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1016.8" y1="87.6" x2="1012.5" y2="73.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1016.8" y1="87.6" x2="1000.0" y2="82.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1029.7" y1="106.1" x2="1009.1" y2="107.6" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1009.1" y1="107.6" x2="997.6" y2="100.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1009.1" y1="107.6" x2="997.6" y2="114.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1057.6" y1="117.2" x2="1035.7" y2="140.9" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1035.7" y1="140.9" x2="1012.5" y2="142.3" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1012.5" y1="142.3" x2="996.3" y2="137.1" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1012.5" y1="142.3" x2="998.8" y2="148.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1035.7" y1="140.9" x2="1028.7" y2="161.9" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1028.7" y1="161.9" x2="1015.0" y2="169.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1028.7" y1="161.9" x2="1033.1" y2="175.4" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1163.0" y1="121.3" x2="1100.3" y2="162.8" stroke-width="1.71" class="bl" style="animation-delay:0.24s"/>
-<line x1="1100.3" y1="162.8" x2="1044.9" y2="163.3" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="1044.9" y1="163.3" x2="1009.3" y2="146.4" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1009.3" y1="146.4" x2="997.3" y2="123.3" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="997.3" y1="123.3" x2="1000.0" y2="103.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="997.3" y1="123.3" x2="983.6" y2="112.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1009.3" y1="146.4" x2="982.4" y2="144.4" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="982.4" y1="144.4" x2="969.4" y2="132.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="982.4" y1="144.4" x2="968.8" y2="154.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1044.9" y1="163.3" x2="1010.5" y2="187.5" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1010.5" y1="187.5" x2="977.1" y2="190.0" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="977.1" y1="190.0" x2="958.4" y2="179.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="977.1" y1="190.0" x2="960.3" y2="203.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1010.5" y1="187.5" x2="998.2" y2="218.4" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="998.2" y1="218.4" x2="976.1" y2="231.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="998.2" y1="218.4" x2="1003.8" y2="240.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1100.3" y1="162.8" x2="1075.4" y2="210.3" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="1075.4" y1="210.3" x2="1042.6" y2="221.2" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1042.6" y1="221.2" x2="1015.9" y2="219.6" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1015.9" y1="219.6" x2="1002.7" y2="208.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1042.6" y1="221.2" x2="1024.7" y2="238.4" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1024.7" y1="238.4" x2="1008.8" y2="241.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1075.4" y1="210.3" x2="1076.6" y2="247.7" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1076.6" y1="247.7" x2="1062.9" y2="270.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1062.9" y1="270.7" x2="1046.6" y2="280.1" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1062.9" y1="270.7" x2="1060.2" y2="291.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1076.6" y1="247.7" x2="1091.9" y2="272.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1091.9" y1="272.7" x2="1088.0" y2="292.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1257.4" y1="105.0" x2="1223.7" y2="182.3" stroke-width="2.06" class="bl" style="animation-delay:0.12s"/>
-<line x1="1223.7" y1="182.3" x2="1178.3" y2="217.6" stroke-width="1.71" class="bl" style="animation-delay:0.24s"/>
-<line x1="1178.3" y1="217.6" x2="1137.3" y2="230.9" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="1137.3" y1="230.9" x2="1107.2" y2="230.3" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1107.2" y1="230.3" x2="1086.1" y2="223.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1086.1" y1="223.8" x2="1075.7" y2="213.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1107.2" y1="230.3" x2="1085.1" y2="237.0" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1085.1" y1="237.0" x2="1068.9" y2="233.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1085.1" y1="237.0" x2="1075.0" y2="251.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1137.3" y1="230.9" x2="1113.7" y2="256.0" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1113.7" y1="256.0" x2="1089.1" y2="261.3" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1089.1" y1="261.3" x2="1073.5" y2="257.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1113.7" y1="256.0" x2="1109.6" y2="278.3" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1109.6" y1="278.3" x2="1100.6" y2="290.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1109.6" y1="278.3" x2="1112.9" y2="294.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1178.3" y1="217.6" x2="1160.5" y2="258.1" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="1160.5" y1="258.1" x2="1134.8" y2="278.7" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1134.8" y1="278.7" x2="1109.5" y2="278.6" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1109.5" y1="278.6" x2="1095.1" y2="271.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1134.8" y1="278.7" x2="1128.2" y2="302.1" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1128.2" y1="302.1" x2="1114.4" y2="310.9" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1128.2" y1="302.1" x2="1133.0" y2="318.1" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1160.5" y1="258.1" x2="1158.4" y2="289.3" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1158.4" y1="289.3" x2="1147.6" y2="308.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1147.6" y1="308.7" x2="1136.0" y2="317.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1158.4" y1="289.3" x2="1162.2" y2="313.1" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1162.2" y1="313.1" x2="1153.3" y2="329.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1223.7" y1="182.3" x2="1234.9" y2="241.4" stroke-width="1.71" class="bl" style="animation-delay:0.24s"/>
-<line x1="1234.9" y1="241.4" x2="1219.8" y2="281.4" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="1219.8" y1="281.4" x2="1191.9" y2="294.6" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1191.9" y1="294.6" x2="1169.0" y2="292.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1169.0" y1="292.8" x2="1152.9" y2="287.9" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1191.9" y1="294.6" x2="1177.0" y2="308.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1177.0" y1="308.7" x2="1162.5" y2="314.1" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1177.0" y1="308.7" x2="1173.3" y2="321.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1219.8" y1="281.4" x2="1233.6" y2="311.9" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1233.6" y1="311.9" x2="1236.5" y2="336.3" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1236.5" y1="336.3" x2="1234.4" y2="352.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1233.6" y1="311.9" x2="1252.2" y2="328.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1252.2" y1="328.7" x2="1257.4" y2="343.9" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1252.2" y1="328.7" x2="1269.7" y2="332.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1234.9" y1="241.4" x2="1266.7" y2="267.5" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="1266.7" y1="267.5" x2="1274.3" y2="294.1" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1274.3" y1="294.1" x2="1273.4" y2="313.6" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1273.4" y1="313.6" x2="1267.0" y2="327.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1273.4" y1="313.6" x2="1279.3" y2="325.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1274.3" y1="294.1" x2="1289.8" y2="309.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1289.8" y1="309.8" x2="1294.6" y2="323.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1266.7" y1="267.5" x2="1299.4" y2="267.9" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="1299.4" y1="267.9" x2="1321.7" y2="278.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1321.7" y1="278.8" x2="1327.9" y2="296.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1321.7" y1="278.8" x2="1340.0" y2="279.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1299.4" y1="267.9" x2="1322.1" y2="259.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="1322.1" y1="259.7" x2="1339.2" y2="263.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1322.1" y1="259.7" x2="1333.6" y2="245.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="40" y1="860" x2="120.3" y2="745.3" stroke-width="2.4" class="bl" style="animation-delay:0.00s"/>
-<line x1="120.3" y1="745.3" x2="215.1" y2="691.3" stroke-width="2.06" class="bl" style="animation-delay:0.12s"/>
-<line x1="215.1" y1="691.3" x2="290.7" y2="697.7" stroke-width="1.71" class="bl" style="animation-delay:0.24s"/>
-<line x1="290.7" y1="697.7" x2="333.7" y2="726.3" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="333.7" y1="726.3" x2="360.3" y2="757.4" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="360.3" y1="757.4" x2="370.4" y2="785.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="370.4" y1="785.7" x2="367.8" y2="806.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="360.3" y1="757.4" x2="391.3" y2="767.5" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="391.3" y1="767.5" x2="412.5" y2="781.9" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="391.3" y1="767.5" x2="414.0" y2="759.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="333.7" y1="726.3" x2="371.3" y2="730.0" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="371.3" y1="730.0" x2="394.7" y2="746.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="394.7" y1="746.7" x2="406.4" y2="763.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="371.3" y1="730.0" x2="395.6" y2="723.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="395.6" y1="723.8" x2="412.8" y2="726.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="290.7" y1="697.7" x2="339.2" y2="674.7" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="339.2" y1="674.7" x2="375.1" y2="682.9" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="375.1" y1="682.9" x2="396.0" y2="696.2" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="396.0" y1="696.2" x2="403.6" y2="711.1" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="375.1" y1="682.9" x2="401.1" y2="680.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="401.1" y1="680.7" x2="418.0" y2="692.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="339.2" y1="674.7" x2="365.4" y2="652.0" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="365.4" y1="652.0" x2="386.5" y2="640.6" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="386.5" y1="640.6" x2="404.7" y2="645.4" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="386.5" y1="640.6" x2="395.1" y2="626.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="365.4" y1="652.0" x2="366.5" y2="624.5" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="366.5" y1="624.5" x2="376.8" y2="609.1" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="215.1" y1="691.3" x2="248.0" y2="618.2" stroke-width="1.71" class="bl" style="animation-delay:0.24s"/>
-<line x1="248.0" y1="618.2" x2="290.6" y2="582.7" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="290.6" y1="582.7" x2="331.9" y2="572.8" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="331.9" y1="572.8" x2="358.6" y2="573.4" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="358.6" y1="573.4" x2="377.8" y2="582.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="358.6" y1="573.4" x2="375.9" y2="562.9" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="331.9" y1="572.8" x2="351.8" y2="551.4" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="351.8" y1="551.4" x2="370.6" y2="550.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="351.8" y1="551.4" x2="356.7" y2="532.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="290.6" y1="582.7" x2="307.0" y2="547.1" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="307.0" y1="547.1" x2="328.1" y2="529.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="328.1" y1="529.7" x2="345.4" y2="529.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="307.0" y1="547.1" x2="305.5" y2="519.5" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="305.5" y1="519.5" x2="318.1" y2="503.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="248.0" y1="618.2" x2="244.1" y2="564.9" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="244.1" y1="564.9" x2="255.8" y2="531.6" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="255.8" y1="531.6" x2="273.7" y2="516.9" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="273.7" y1="516.9" x2="290.2" y2="515.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="255.8" y1="531.6" x2="252.3" y2="504.2" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="252.3" y1="504.2" x2="262.8" y2="490.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="244.1" y1="564.9" x2="219.3" y2="535.0" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="219.3" y1="535.0" x2="219.2" y2="510.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="219.2" y1="510.8" x2="224.7" y2="496.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="219.2" y1="510.8" x2="208.4" y2="495.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="219.3" y1="535.0" x2="194.8" y2="523.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="194.8" y1="523.8" x2="183.9" y2="510.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="120.3" y1="745.3" x2="133.7" y2="637.6" stroke-width="2.06" class="bl" style="animation-delay:0.12s"/>
-<line x1="133.7" y1="637.6" x2="185.6" y2="588.9" stroke-width="1.71" class="bl" style="animation-delay:0.24s"/>
-<line x1="185.6" y1="588.9" x2="228.8" y2="579.4" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="228.8" y1="579.4" x2="259.3" y2="594.2" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="259.3" y1="594.2" x2="271.3" y2="614.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="271.3" y1="614.8" x2="275.6" y2="629.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="259.3" y1="594.2" x2="281.0" y2="595.1" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="281.0" y1="595.1" x2="293.1" y2="606.4" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="281.0" y1="595.1" x2="296.0" y2="590.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="228.8" y1="579.4" x2="248.8" y2="555.5" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="248.8" y1="555.5" x2="270.9" y2="544.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="270.9" y1="544.8" x2="287.2" y2="543.4" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="248.8" y1="555.5" x2="257.7" y2="537.6" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="257.7" y1="537.6" x2="269.3" y2="530.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="257.7" y1="537.6" x2="261.6" y2="524.1" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="185.6" y1="588.9" x2="204.5" y2="547.7" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="204.5" y1="547.7" x2="227.3" y2="530.8" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="227.3" y1="530.8" x2="248.4" y2="527.0" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="248.4" y1="527.0" x2="262.9" y2="529.4" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="227.3" y1="530.8" x2="231.3" y2="512.9" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="231.3" y1="512.9" x2="240.7" y2="502.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="231.3" y1="512.9" x2="230.7" y2="500.7" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="204.5" y1="547.7" x2="200.2" y2="518.4" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="200.2" y1="518.4" x2="207.8" y2="497.9" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="207.8" y1="497.9" x2="218.1" y2="488.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="207.8" y1="497.9" x2="205.0" y2="481.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="200.2" y1="518.4" x2="185.5" y2="504.4" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="185.5" y1="504.4" x2="181.1" y2="489.6" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="185.5" y1="504.4" x2="169.7" y2="502.0" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="133.7" y1="637.6" x2="98.9" y2="569.0" stroke-width="1.71" class="bl" style="animation-delay:0.24s"/>
-<line x1="98.9" y1="569.0" x2="97.7" y2="520.6" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="97.7" y1="520.6" x2="113.4" y2="489.8" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="113.4" y1="489.8" x2="132.8" y2="476.9" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="132.8" y1="476.9" x2="149.1" y2="474.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="113.4" y1="489.8" x2="110.0" y2="467.7" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="110.0" y1="467.7" x2="113.6" y2="454.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="110.0" y1="467.7" x2="102.3" y2="456.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="97.7" y1="520.6" x2="85.3" y2="484.5" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="85.3" y1="484.5" x2="84.2" y2="456.6" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="84.2" y1="456.6" x2="93.6" y2="440.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="84.2" y1="456.6" x2="76.9" y2="440.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="85.3" y1="484.5" x2="65.2" y2="468.8" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="65.2" y1="468.8" x2="57.2" y2="452.9" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="98.9" y1="569.0" x2="54.8" y2="544.6" stroke-width="1.37" class="bl" style="animation-delay:0.36s"/>
-<line x1="54.8" y1="544.6" x2="36.9" y2="516.8" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="36.9" y1="516.8" x2="35.5" y2="494.2" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="35.5" y1="494.2" x2="41.7" y2="481.5" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="35.5" y1="494.2" x2="26.2" y2="480.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="36.9" y1="516.8" x2="20.2" y2="503.5" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="20.2" y1="503.5" x2="14.5" y2="490.8" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="54.8" y1="544.6" x2="16.2" y2="548.3" stroke-width="1.03" class="bl" style="animation-delay:0.48s"/>
-<line x1="16.2" y1="548.3" x2="-2.9" y2="533.1" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="-2.9" y1="533.1" x2="-12.1" y2="520.4" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="-2.9" y1="533.1" x2="-19.5" y2="526.3" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="16.2" y1="548.3" x2="-6.7" y2="560.5" stroke-width="0.69" class="bl" style="animation-delay:0.60s"/>
-<line x1="-6.7" y1="560.5" x2="-24.9" y2="555.2" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="-6.7" y1="560.5" x2="-18.5" y2="574.9" stroke-width="0.5" class="bl" style="animation-delay:0.72s"/>
-<line x1="1420" y1="520" x2="1335.4" y2="489.2" stroke-width="2.4" class="bl" style="animation-delay:0.00s"/>
-<line x1="1335.4" y1="489.2" x2="1289.1" y2="444.7" stroke-width="2.0" class="bl" style="animation-delay:0.12s"/>
-<line x1="1289.1" y1="444.7" x2="1277.1" y2="406.0" stroke-width="1.6" class="bl" style="animation-delay:0.24s"/>
-<line x1="1277.1" y1="406.0" x2="1278.5" y2="375.9" stroke-width="1.2" class="bl" style="animation-delay:0.36s"/>
-<line x1="1278.5" y1="375.9" x2="1294.8" y2="361.2" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1294.8" y1="361.2" x2="1311.0" y2="356.7" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1294.8" y1="361.2" x2="1303.6" y2="347.4" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1278.5" y1="375.9" x2="1272.4" y2="357.7" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1272.4" y1="357.7" x2="1273.6" y2="344.4" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1277.1" y1="406.0" x2="1255.2" y2="384.7" stroke-width="1.2" class="bl" style="animation-delay:0.36s"/>
-<line x1="1255.2" y1="384.7" x2="1252.5" y2="363.9" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1252.5" y1="363.9" x2="1259.6" y2="351.1" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1252.5" y1="363.9" x2="1241.9" y2="355.3" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1255.2" y1="384.7" x2="1235.2" y2="381.4" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1235.2" y1="381.4" x2="1222.9" y2="370.8" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1289.1" y1="444.7" x2="1241.1" y2="438.8" stroke-width="1.6" class="bl" style="animation-delay:0.24s"/>
-<line x1="1241.1" y1="438.8" x2="1210.5" y2="420.7" stroke-width="1.2" class="bl" style="animation-delay:0.36s"/>
-<line x1="1210.5" y1="420.7" x2="1193.6" y2="403.0" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1193.6" y1="403.0" x2="1187.9" y2="386.9" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1210.5" y1="420.7" x2="1186.3" y2="416.1" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1186.3" y1="416.1" x2="1174.8" y2="402.6" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1241.1" y1="438.8" x2="1212.2" y2="450.2" stroke-width="1.2" class="bl" style="animation-delay:0.36s"/>
-<line x1="1212.2" y1="450.2" x2="1189.1" y2="449.1" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1189.1" y1="449.1" x2="1173.4" y2="441.7" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1189.1" y1="449.1" x2="1174.4" y2="458.0" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1212.2" y1="450.2" x2="1200.3" y2="466.1" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1200.3" y1="466.1" x2="1186.9" y2="473.1" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1200.3" y1="466.1" x2="1198.0" y2="480.0" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1335.4" y1="489.2" x2="1269.1" y2="516.5" stroke-width="2.0" class="bl" style="animation-delay:0.12s"/>
-<line x1="1269.1" y1="516.5" x2="1221.1" y2="518.9" stroke-width="1.6" class="bl" style="animation-delay:0.24s"/>
-<line x1="1221.1" y1="518.9" x2="1189.1" y2="509.2" stroke-width="1.2" class="bl" style="animation-delay:0.36s"/>
-<line x1="1189.1" y1="509.2" x2="1173.9" y2="492.2" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1173.9" y1="492.2" x2="1167.4" y2="477.8" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1173.9" y1="492.2" x2="1161.8" y2="484.3" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1189.1" y1="509.2" x2="1167.2" y2="520.2" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1167.2" y1="520.2" x2="1149.6" y2="520.4" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1167.2" y1="520.2" x2="1154.7" y2="533.5" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1221.1" y1="518.9" x2="1190.3" y2="535.9" stroke-width="1.2" class="bl" style="animation-delay:0.36s"/>
-<line x1="1190.3" y1="535.9" x2="1167.5" y2="536.9" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1167.5" y1="536.9" x2="1152.2" y2="528.4" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1167.5" y1="536.9" x2="1156.1" y2="546.8" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1190.3" y1="535.9" x2="1176.4" y2="554.4" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1176.4" y1="554.4" x2="1159.6" y2="561.0" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1176.4" y1="554.4" x2="1178.3" y2="571.5" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1269.1" y1="516.5" x2="1243.5" y2="556.5" stroke-width="1.6" class="bl" style="animation-delay:0.24s"/>
-<line x1="1243.5" y1="556.5" x2="1219.3" y2="574.2" stroke-width="1.2" class="bl" style="animation-delay:0.36s"/>
-<line x1="1219.3" y1="574.2" x2="1198.6" y2="578.9" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1198.6" y1="578.9" x2="1182.9" y2="575.9" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1198.6" y1="578.9" x2="1187.6" y2="588.5" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1219.3" y1="574.2" x2="1204.4" y2="593.0" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1204.4" y1="593.0" x2="1187.0" y2="599.9" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1243.5" y1="556.5" x2="1235.2" y2="587.8" stroke-width="1.2" class="bl" style="animation-delay:0.36s"/>
-<line x1="1235.2" y1="587.8" x2="1215.1" y2="603.3" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1215.1" y1="603.3" x2="1197.1" y2="606.6" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1215.1" y1="603.3" x2="1210.6" y2="622.2" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-<line x1="1235.2" y1="587.8" x2="1239.8" y2="609.8" stroke-width="0.8" class="bl" style="animation-delay:0.48s"/>
-<line x1="1239.8" y1="609.8" x2="1237.5" y2="623.7" stroke-width="0.5" class="bl" style="animation-delay:0.60s"/>
-    </g>
-  </svg>
-  <div class="lp-particles"><span class="pdot" style="left:63.7%;top:3.5%;width:1.8px;height:1.8px;animation-duration:6.08s;animation-delay:1.34s;--peak:0.79"></span><span class="pdot" style="left:88.4%;top:9.5%;width:2.0px;height:2.0px;animation-duration:4.27s;animation-delay:0.18s;--peak:0.7"></span><span class="pdot" style="left:3.6%;top:20.5%;width:2.5px;height:2.5px;animation-duration:4.27s;animation-delay:3.27s;--peak:0.74"></span><span class="pdot" style="left:80.3%;top:1.6%;width:2.8px;height:2.8px;animation-duration:4.69s;animation-delay:4.19s;--peak:0.53"></span><span class="pdot" style="left:94.8%;top:34.0%;width:1.4px;height:1.4px;animation-duration:6.47s;animation-delay:0.58s;--peak:0.75"></span><span class="pdot" style="left:80.1%;top:72.5%;width:2.3px;height:2.3px;animation-duration:4.82s;animation-delay:5.84s;--peak:0.73"></span><span class="pdot" style="left:82.3%;top:61.6%;width:2.9px;height:2.9px;animation-duration:5.97s;animation-delay:3.46s;--peak:0.47"></span><span class="pdot" style="left:23.3%;top:29.4%;width:1.4px;height:1.4px;animation-duration:3.85s;animation-delay:1.4s;--peak:0.59"></span><span class="pdot" style="left:63.3%;top:36.8%;width:1.9px;height:1.9px;animation-duration:4.43s;animation-delay:1.26s;--peak:0.92"></span><span class="pdot" style="left:64.5%;top:60.7%;width:1.5px;height:1.5px;animation-duration:4.07s;animation-delay:4.37s;--peak:0.64"></span><span class="pdot" style="left:98.0%;top:63.7%;width:2.3px;height:2.3px;animation-duration:6.45s;animation-delay:4.11s;--peak:0.84"></span><span class="pdot" style="left:23.4%;top:4.1%;width:1.8px;height:1.8px;animation-duration:4.24s;animation-delay:1.61s;--peak:0.92"></span><span class="pdot" style="left:86.9%;top:31.8%;width:2.5px;height:2.5px;animation-duration:6.7s;animation-delay:2.37s;--peak:0.68"></span><span class="pdot" style="left:27.0%;top:25.2%;width:2.3px;height:2.3px;animation-duration:5.55s;animation-delay:1.58s;--peak:0.9"></span><span class="pdot" style="left:40.1%;top:22.5%;width:3.2px;height:3.2px;animation-duration:3.82s;animation-delay:3.06s;--peak:0.47"></span><span class="pdot" style="left:11.7%;top:62.5%;width:2.8px;height:2.8px;animation-duration:3.72s;animation-delay:2.53s;--peak:0.64"></span><span class="pdot" style="left:98.6%;top:52.9%;width:3.1px;height:3.1px;animation-duration:3.54s;animation-delay:5.16s;--peak:0.81"></span><span class="pdot" style="left:67.8%;top:53.6%;width:1.7px;height:1.7px;animation-duration:3.89s;animation-delay:3.85s;--peak:0.67"></span><span class="pdot" style="left:45.5%;top:94.5%;width:3.0px;height:3.0px;animation-duration:5.25s;animation-delay:1.58s;--peak:0.54"></span><span class="pdot" style="left:90.4%;top:86.3%;width:1.8px;height:1.8px;animation-duration:5.63s;animation-delay:3.83s;--peak:0.53"></span><span class="pdot" style="left:75.7%;top:53.9%;width:2.8px;height:2.8px;animation-duration:3.5s;animation-delay:3.18s;--peak:0.61"></span><span class="pdot" style="left:2.9%;top:92.1%;width:3.0px;height:3.0px;animation-duration:4.58s;animation-delay:4.99s;--peak:0.48"></span><span class="pdot" style="left:87.0%;top:93.8%;width:1.4px;height:1.4px;animation-duration:3.74s;animation-delay:2.92s;--peak:0.83"></span><span class="pdot" style="left:76.1%;top:13.6%;width:2.2px;height:2.2px;animation-duration:4.43s;animation-delay:3.3s;--peak:0.89"></span><span class="pdot" style="left:42.5%;top:21.8%;width:2.3px;height:2.3px;animation-duration:4.2s;animation-delay:4.38s;--peak:0.61"></span><span class="pdot" style="left:98.5%;top:64.7%;width:2.1px;height:2.1px;animation-duration:3.92s;animation-delay:3.11s;--peak:0.56"></span><span class="pdot" style="left:34.1%;top:58.7%;width:1.7px;height:1.7px;animation-duration:3.75s;animation-delay:1.32s;--peak:0.77"></span><span class="pdot" style="left:23.4%;top:89.7%;width:2.9px;height:2.9px;animation-duration:4.33s;animation-delay:0.43s;--peak:0.78"></span><span class="pdot" style="left:22.0%;top:14.0%;width:3.1px;height:3.1px;animation-duration:5.15s;animation-delay:3.43s;--peak:0.84"></span><span class="pdot" style="left:80.1%;top:19.7%;width:1.4px;height:1.4px;animation-duration:4.98s;animation-delay:2.59s;--peak:0.68"></span><span class="pdot" style="left:72.4%;top:67.0%;width:3.2px;height:3.2px;animation-duration:4.91s;animation-delay:0.59s;--peak:0.62"></span><span class="pdot" style="left:85.4%;top:25.4%;width:1.6px;height:1.6px;animation-duration:4.98s;animation-delay:2.69s;--peak:0.59"></span><span class="pdot" style="left:25.5%;top:91.5%;width:2.1px;height:2.1px;animation-duration:5.43s;animation-delay:5.17s;--peak:0.48"></span><span class="pdot" style="left:98.9%;top:82.9%;width:3.1px;height:3.1px;animation-duration:6.47s;animation-delay:5.56s;--peak:0.53"></span><span class="pdot" style="left:48.6%;top:21.9%;width:2.0px;height:2.0px;animation-duration:4.83s;animation-delay:0.35s;--peak:0.94"></span><span class="pdot" style="left:27.0%;top:77.8%;width:2.1px;height:2.1px;animation-duration:6.85s;animation-delay:2.54s;--peak:0.95"></span><span class="pdot" style="left:55.5%;top:71.4%;width:1.5px;height:1.5px;animation-duration:6.89s;animation-delay:1.78s;--peak:0.74"></span><span class="pdot" style="left:54.1%;top:74.3%;width:1.3px;height:1.3px;animation-duration:5.26s;animation-delay:3.51s;--peak:0.88"></span><span class="pdot" style="left:16.4%;top:95.2%;width:1.4px;height:1.4px;animation-duration:5.58s;animation-delay:1.11s;--peak:0.79"></span><span class="pdot" style="left:24.0%;top:12.7%;width:3.0px;height:3.0px;animation-duration:5.58s;animation-delay:1.48s;--peak:0.76"></span><span class="pdot" style="left:42.1%;top:58.2%;width:2.2px;height:2.2px;animation-duration:4.21s;animation-delay:5.61s;--peak:0.81"></span><span class="pdot" style="left:24.4%;top:39.8%;width:2.5px;height:2.5px;animation-duration:4.61s;animation-delay:1.8s;--peak:0.83"></span><span class="pdot" style="left:8.1%;top:45.9%;width:3.2px;height:3.2px;animation-duration:3.76s;animation-delay:5.98s;--peak:0.56"></span><span class="pdot" style="left:27.0%;top:92.5%;width:3.0px;height:3.0px;animation-duration:4.79s;animation-delay:5.28s;--peak:0.53"></span><span class="pdot" style="left:82.7%;top:69.9%;width:2.4px;height:2.4px;animation-duration:5.79s;animation-delay:5.92s;--peak:0.45"></span></div>
   <div class="lp-wrap">
     <div class="lcard">
       <div class="lch">
@@ -596,56 +329,12 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
         <button class="btn-login" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</button>
       </div>
     </div>
-    <div class="lp-hero rk-wrap">
-      <svg class="rk-svg" viewBox="0 0 440 560" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <marker id="rkArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#e3b23d"/>
-      </marker>
-      <filter id="rkGlow" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="2.2" result="b1"/>
-        <feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <g filter="url(#rkGlow)">
-      <!-- side connectors: left bar to boxes -->
-      <line class="rk-conn" x1="66" y1="105" x2="96" y2="105" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <line class="rk-conn" x1="66" y1="194" x2="106" y2="194" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <line class="rk-conn" x1="66" y1="262" x2="106" y2="262" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <line class="rk-conn" x1="66" y1="330" x2="106" y2="330" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <line class="rk-conn" x1="66" y1="445" x2="96" y2="445" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <!-- side connectors: right bar to boxes -->
-      <line class="rk-conn" x1="374" y1="105" x2="344" y2="105" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <line class="rk-conn" x1="374" y1="194" x2="334" y2="194" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <line class="rk-conn" x1="374" y1="262" x2="334" y2="262" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <line class="rk-conn" x1="374" y1="330" x2="334" y2="330" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <line class="rk-conn" x1="374" y1="445" x2="344" y2="445" marker-start="url(#rkArrow)" marker-end="url(#rkArrow)"/>
-      <!-- vertical arrows between blue boxes -->
-      <line class="rk-flow" x1="220" y1="216" x2="220" y2="240" marker-end="url(#rkArrow)"/>
-      <line class="rk-flow" x1="220" y1="284" x2="220" y2="308" marker-end="url(#rkArrow)"/>
-      <!-- outer feedback loop: left side -->
-      <path class="rk-loop" d="M43,495 L43,50 L175,50 L175,80" marker-end="url(#rkArrow)" fill="none"/>
-      <!-- outer feedback loop: right side -->
-      <path class="rk-loop" d="M397,495 L397,50 L265,50 L265,80" marker-end="url(#rkArrow)" fill="none"/>
-    </g>
-  </svg>
-      <div class="rk-title">PROSES PENGELOLAAN RISIKO</div>
-      <div class="rk-bar rk-bar-l"><span>INFORMASI DAN KOMUNIKASI (4)</span></div>
-      <div class="rk-bar rk-bar-r"><span>PEMANTAUAN (5)</span></div>
-      <div class="rk-box rk-box-gray">Identifikasi Kelemahan Lingkungan Pengendalian Intern (1)</div>
-      <div class="rk-group"><span class="rk-group-label">Penilaian Risiko (2)</span></div>
-      <div class="rk-box rk-box-blue rk-b1">Penetapan Konteks/Tujuan</div>
-      <div class="rk-box rk-box-blue rk-b2">Identifikasi Risiko</div>
-      <div class="rk-box rk-box-blue rk-b3">Analisis Risiko</div>
-      <div class="rk-box rk-box-yellow">Kegiatan Pengendalian (3)</div>
-      <div class="rk-caption">Diadopsi dari AS/NZS 4360:2004</div>
-    </div>
   </div>
 </div>
 
 <div id="pgW" class="hidden">
   <div class="topbar">
-    <a class="brand" href="#"><div class="brand-ic"><i class="fa-solid fa-shield-halved"></i></div>
+    <a class="brand" href="#"><img class="brand-logo" src="logo.webp" width="38" height="38" alt="Logo Manajemen Risiko">
       <div><div class="brand-nm">Manajemen Risiko SPIP</div><div class="brand-sb">Pemerintah Kabupaten Manggarai Barat</div></div>
     </a>
     <div class="d-flex align-items-center gap-2">
@@ -675,21 +364,21 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
       <div id="sb-opd" class="hidden">
         <button class="si" id="nav-dash" onclick="go('dash',this)"><span class="ico"><i class="fa-solid fa-chart-pie" style="color:var(--gold)"></i></span>Dashboard Risiko</button>
         <div class="sbl">Penetapan Konteks</div>
-        <button class="si" id="nav-ks" onclick="go('ks',this)"><span class="ico"><i class="fa-solid fa-landmark" style="color:#856313"></i></span>Konteks Strategis</button>
-        <button class="si" id="nav-ko" onclick="go('ko',this)"><span class="ico"><i class="fa-solid fa-sitemap" style="color:#7c3aed"></i></span>Konteks Operasional</button>
+        <button class="si" id="nav-ks" onclick="go('ks',this)"><span class="ico"><i class="fa-solid fa-landmark" style="color:#1d3f73"></i></span>Konteks Strategis</button>
+        <button class="si" id="nav-ko" onclick="go('ko',this)"><span class="ico"><i class="fa-solid fa-sitemap" style="color:#1f4e8c"></i></span>Konteks Operasional</button>
         <hr class="sd">
         <div class="sbl">Identifikasi Risiko</div>
         <button class="si" id="nav-inp" onclick="go('inp',this)"><span class="ico"><i class="fa-solid fa-pen-to-square" style="color:#dc2626"></i></span>Input Risiko Baru</button>
-        <button class="si" id="nav-3b" onclick="go('3b',this)"><span class="ico"><i class="fa-solid fa-flag" style="color:#c3911c"></i></span>Risiko Strategis<span class="bdg" id="b3b">0</span></button>
+        <button class="si" id="nav-3b" onclick="go('3b',this)"><span class="ico"><i class="fa-solid fa-flag" style="color:#b8912f"></i></span>Risiko Strategis<span class="bdg" id="b3b">0</span></button>
         <button class="si" id="nav-3c" onclick="go('3c',this)"><span class="ico"><i class="fa-solid fa-gears" style="color:#d97706"></i></span>Risiko Operasional<span class="bdg" id="b3c">0</span></button>
         <button class="si" id="nav-f5" onclick="go('f5',this)"><span class="ico"><i class="fa-solid fa-circle-exclamation" style="color:#dc2626"></i></span>Risiko Prioritas<span class="bdg" id="bf5">0</span></button>
         <hr class="sd">
         <div class="sbl">Pengendalian</div>
         <button class="si" id="nav-f7" onclick="go('f7',this)"><span class="ico"><i class="fa-solid fa-shield" style="color:#16a34a"></i></span>RTP<span class="bdg" id="bf7">0</span></button>
-        <button class="si" id="nav-kom" onclick="go('kom',this)"><span class="ico"><i class="fa-solid fa-comments" style="color:#856313"></i></span>Komunikasi Pengendalian<span class="bdg" id="bkom">0</span></button>
-        <button class="si" id="nav-pmt" onclick="go('pmt',this)"><span class="ico"><i class="fa-solid fa-magnifying-glass" style="color:#7c3aed"></i></span>Pemantauan Pengendalian<span class="bdg" id="bpmt">0</span></button>
-        <button class="si" id="nav-f10" onclick="go('f10',this)"><span class="ico"><i class="fa-solid fa-clipboard-check" style="color:#856313"></i></span>Kejadian Risiko &amp; Pelaksanaan RTP<span class="bdg" id="bf10">0</span></button>
-        <button class="si" id="nav-evl" onclick="go('evl',this)"><span class="ico"><i class="fa-solid fa-arrows-rotate" style="color:#7c3aed"></i></span>Evaluasi Risk Register<span class="bdg" id="bevl">0</span></button>
+        <button class="si" id="nav-kom" onclick="go('kom',this)"><span class="ico"><i class="fa-solid fa-comments" style="color:#1d3f73"></i></span>Komunikasi Pengendalian<span class="bdg" id="bkom">0</span></button>
+        <button class="si" id="nav-pmt" onclick="go('pmt',this)"><span class="ico"><i class="fa-solid fa-magnifying-glass" style="color:#1f4e8c"></i></span>Pemantauan Pengendalian<span class="bdg" id="bpmt">0</span></button>
+        <button class="si" id="nav-f10" onclick="go('f10',this)"><span class="ico"><i class="fa-solid fa-clipboard-check" style="color:#1d3f73"></i></span>Kejadian Risiko &amp; Pelaksanaan RTP<span class="bdg" id="bf10">0</span></button>
+        <button class="si" id="nav-evl" onclick="go('evl',this)"><span class="ico"><i class="fa-solid fa-arrows-rotate" style="color:#1f4e8c"></i></span>Evaluasi Risk Register<span class="bdg" id="bevl">0</span></button>
         <hr class="sd">
         <div class="sbl">Laporan</div>
         <button class="si" id="nav-lap" onclick="go('lap',this)"><span class="ico"><i class="fa-solid fa-file-lines" style="color:#059669"></i></span>Laporan Siklus Manajemen Risiko</button>
@@ -699,36 +388,36 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
         <hr class="sd">
         <div class="sbl">Referensi</div>
         <button class="si" id="nav-mtr" onclick="go('mtr',this)"><span class="ico"><i class="fa-solid fa-table-cells"></i></span>Matriks Risiko</button>
-        <button class="si" onclick="doBukaCarryOver()"><span class="ico"><i class="fa-solid fa-forward" style="color:#856313"></i></span>Bawa ke Tahun Depan</button>
+        <button class="si" onclick="doBukaCarryOver()"><span class="ico"><i class="fa-solid fa-forward" style="color:#1d3f73"></i></span>Bawa ke Tahun Depan</button>
         <hr class="sd">
         <div class="sbl">Utilitas</div>
         <button class="si" onclick="doDiagnostik()"><span class="ico"><i class="fa-solid fa-stethoscope" style="color:#dc2626"></i></span>Diagnostik Data</button>
         <button class="si" onclick="doPerbaikiFormat()"><span class="ico"><i class="fa-solid fa-screwdriver-wrench" style="color:#ea580c"></i></span>Perbaiki Format Data</button>
-        <button class="si" onclick="doPerbaikiKodeUrusan()"><span class="ico"><i class="fa-solid fa-hashtag" style="color:#7c3aed"></i></span>Perbaiki Kode Urusan</button>
+        <button class="si" onclick="doPerbaikiKodeUrusan()"><span class="ico"><i class="fa-solid fa-hashtag" style="color:#1f4e8c"></i></span>Perbaiki Kode Urusan</button>
       </div>
 
       <!-- Sidebar Admin -->
       <div id="sb-admin" class="hidden">
         <div style="padding:10px 12px 8px;margin-bottom:4px">
-          <div style="display:flex;align-items:center;gap:7px;background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.3);border-radius:6px;padding:6px 10px">
-            <i class="fa-solid fa-shield-halved" style="color:#A78BFA;font-size:.78rem"></i>
-            <div><div style="font-size:.72rem;font-weight:700;color:#C4B5FD">Administrator</div>
-            <div style="font-size:.6rem;color:rgba(196,181,253,.55)" id="adm-opd-label">Inspektorat</div></div>
+          <div style="display:flex;align-items:center;gap:7px;background:rgba(201,162,74,.18);border:1px solid rgba(201,162,74,.3);border-radius:6px;padding:6px 10px">
+            <i class="fa-solid fa-shield-halved" style="color:#d9b45a;font-size:.78rem"></i>
+            <div><div style="font-size:.72rem;font-weight:700;color:#f0d99a">Administrator</div>
+            <div style="font-size:.6rem;color:rgba(240,217,154,.55)" id="adm-opd-label">Inspektorat</div></div>
           </div>
         </div>
         <div class="sbl">Command Center</div>
-        <button class="si" id="nav-adm-dash" onclick="go('adm-dash',this)"><span class="ico"><i class="fa-solid fa-gauge-high" style="color:#A78BFA"></i></span>Dashboard Semua OPD</button>
+        <button class="si" id="nav-adm-dash" onclick="go('adm-dash',this)"><span class="ico"><i class="fa-solid fa-gauge-high" style="color:#d9b45a"></i></span>Dashboard Semua OPD</button>
         <button class="si" id="nav-adm-rank" onclick="go('adm-rank',this)"><span class="ico"><i class="fa-solid fa-ranking-star" style="color:#FBBF24"></i></span>Ranking &amp; Komparasi</button>
         <button class="si" id="nav-adm-tbl" onclick="go('adm-tbl',this)"><span class="ico"><i class="fa-solid fa-table-list" style="color:#e3b039"></i></span>Semua Risiko</button>
         <hr class="sd">
         <div class="sbl">Penetapan Konteks</div>
-        <button class="si" id="nav-adm-konteks" onclick="go('adm-konteks',this)"><span class="ico"><i class="fa-solid fa-landmark" style="color:#A78BFA"></i></span>Konteks Strategis &amp; Operasional</button>
+        <button class="si" id="nav-adm-konteks" onclick="go('adm-konteks',this)"><span class="ico"><i class="fa-solid fa-landmark" style="color:#d9b45a"></i></span>Konteks Strategis &amp; Operasional</button>
         <hr class="sd">
         <div class="sbl">Pengendalian</div>
-        <button class="si" id="nav-adm-kom" onclick="go('adm-kom',this)"><span class="ico"><i class="fa-solid fa-comments" style="color:#c3911c"></i></span>Komunikasi Pengendalian (Semua OPD)</button>
-        <button class="si" id="nav-adm-pmt" onclick="go('adm-pmt',this)"><span class="ico"><i class="fa-solid fa-magnifying-glass" style="color:#c3911c"></i></span>Pemantauan Pengendalian (Semua OPD)</button>
-        <button class="si" id="nav-adm-f10" onclick="go('adm-f10',this)"><span class="ico"><i class="fa-solid fa-clipboard-check" style="color:#c3911c"></i></span>Kejadian Risiko &amp; RTP (Semua OPD)</button>
-        <button class="si" id="nav-adm-evl" onclick="go('adm-evl',this)"><span class="ico"><i class="fa-solid fa-arrows-rotate" style="color:#A78BFA"></i></span>Evaluasi Risk Register (Semua OPD)</button>
+        <button class="si" id="nav-adm-kom" onclick="go('adm-kom',this)"><span class="ico"><i class="fa-solid fa-comments" style="color:#b8912f"></i></span>Komunikasi Pengendalian (Semua OPD)</button>
+        <button class="si" id="nav-adm-pmt" onclick="go('adm-pmt',this)"><span class="ico"><i class="fa-solid fa-magnifying-glass" style="color:#b8912f"></i></span>Pemantauan Pengendalian (Semua OPD)</button>
+        <button class="si" id="nav-adm-f10" onclick="go('adm-f10',this)"><span class="ico"><i class="fa-solid fa-clipboard-check" style="color:#b8912f"></i></span>Kejadian Risiko &amp; RTP (Semua OPD)</button>
+        <button class="si" id="nav-adm-evl" onclick="go('adm-evl',this)"><span class="ico"><i class="fa-solid fa-arrows-rotate" style="color:#d9b45a"></i></span>Evaluasi Risk Register (Semua OPD)</button>
         <hr class="sd">
         <div class="sbl">Laporan</div>
         <button class="si" id="nav-adm-lap" onclick="go('adm-lap',this)"><span class="ico"><i class="fa-solid fa-file-lines" style="color:#059669"></i></span>Laporan Siklus Manajemen Risiko (Kabupaten)</button>
@@ -747,7 +436,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
         <div class="sbl">Utilitas</div>
         <button class="si" onclick="doDiagnostik()"><span class="ico"><i class="fa-solid fa-stethoscope" style="color:#dc2626"></i></span>Diagnostik Data</button>
         <button class="si" onclick="doPerbaikiFormat()"><span class="ico"><i class="fa-solid fa-screwdriver-wrench" style="color:#ea580c"></i></span>Perbaiki Format Data</button>
-        <button class="si" onclick="doPerbaikiKodeUrusan()"><span class="ico"><i class="fa-solid fa-hashtag" style="color:#7c3aed"></i></span>Perbaiki Kode Urusan</button>
+        <button class="si" onclick="doPerbaikiKodeUrusan()"><span class="ico"><i class="fa-solid fa-hashtag" style="color:#1f4e8c"></i></span>Perbaiki Kode Urusan</button>
       </div>
     </nav>
     <div class="main">
@@ -765,7 +454,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
         <!-- Ringkasan Kabupaten -->
         <div class="row g-3 mb-3" id="adm-summary-cards">
-          <div class="col-md-3"><div class="fc" style="border-color:rgba(124,58,237,.2);background:linear-gradient(135deg,#F5F3FF,#fff)">
+          <div class="col-md-3"><div class="fc" style="border-color:rgba(201,162,74,.2);background:linear-gradient(135deg,#eef3fa,#fff)">
             <div class="fct" style="color:var(--pur)"><i class="fa-solid fa-building-columns"></i> Total OPD Aktif</div>
             <div id="adm-c-opd" style="font-size:2rem;font-weight:800;color:var(--pur)">-</div>
             <div style="font-size:.7rem;color:var(--mut)">OPD yang sudah input risiko</div>
@@ -784,7 +473,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
               <div><div id="adm-c-ops-zona"></div><div id="adm-c-ops-info" style="font-size:.68rem;color:var(--mut)"></div></div>
             </div>
           </div></div>
-          <div class="col-md-3"><div class="fc" style="border-color:rgba(124,58,237,.2);background:linear-gradient(135deg,#F5F3FF,#fff)">
+          <div class="col-md-3"><div class="fc" style="border-color:rgba(201,162,74,.2);background:linear-gradient(135deg,#eef3fa,#fff)">
             <div class="fct" style="color:var(--pur)"><i class="fa-solid fa-building-shield"></i> Nilai Risiko Kabupaten</div>
             <div style="display:flex;align-items:center;gap:10px">
               <div id="adm-c-total-box" class="sbox sbb" style="width:48px;height:48px;font-size:1.1rem">-</div>
@@ -1023,14 +712,14 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
           <button class="bp bsm" onclick="muatAdminRadar()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
         </div>
 
-        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#906c19">
+        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#1d3f73">
           <i class="fa-solid fa-circle-info"></i> Skor menilai kelengkapan PROSES siklus manajemen risiko per OPD (konteks, identifikasi, RTP, pemantauan, evaluasi) &mdash; bukan menilai benar/salah isi risiko OPD. OPD dengan skor rendah paling ditampilkan di atas supaya bisa didampingi lebih dulu.
         </div>
 
         <div class="row g-3 mb-3">
           <div class="col-md-4">
-            <div class="fc h-100" style="border-color:#7c3aed20;background:linear-gradient(135deg,#f5f3ff,#fff)">
-              <div class="fct" style="color:#6d28d9"><i class="fa-solid fa-building-shield"></i> Rata-rata Skor Maturitas Kabupaten</div>
+            <div class="fc h-100" style="border-color:#7c3aed20;background:linear-gradient(135deg,#eef3fa,#fff)">
+              <div class="fct" style="color:#163a6b"><i class="fa-solid fa-building-shield"></i> Rata-rata Skor Maturitas Kabupaten</div>
               <div id="adm-radar-rata" style="font-size:2rem;font-weight:800;color:var(--pur)">-</div>
             </div>
           </div>
@@ -1197,8 +886,8 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
             </div>
           </div>
           <div class="col-md-4">
-            <div class="fc h-100" style="border-color:#7c3aed20;background:linear-gradient(135deg,#f5f3ff,#fff)">
-              <div class="fct" style="color:#6d28d9"><i class="fa-solid fa-building-shield"></i> Nilai Total Risiko OPD</div>
+            <div class="fc h-100" style="border-color:#7c3aed20;background:linear-gradient(135deg,#eef3fa,#fff)">
+              <div class="fct" style="color:#163a6b"><i class="fa-solid fa-building-shield"></i> Nilai Total Risiko OPD</div>
               <div style="display:flex;align-items:center;gap:12px;padding:6px 0">
                 <div id="dash-skor-total" class="sbox" style="width:56px;height:56px;font-size:1.3rem;flex-shrink:0">-</div>
                 <div>
@@ -1229,7 +918,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-ks" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-landmark" style="color:#856313"></i> Penetapan Konteks Risiko Strategis OPD</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-landmark" style="color:#1d3f73"></i> Penetapan Konteks Risiko Strategis OPD</h5>
             <div class="ps">Lampiran 5 Form 2.b &middot; Perbup MR Manggarai Barat 2024</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="muat()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
@@ -1237,11 +926,11 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
             <button class="bsc bsm" onclick="bukaPraCetak('konteks')"><i class="fa-solid fa-print"></i> Cetak</button>
           </div>
         </div>
-        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.7rem;color:#906c19">
+        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.7rem;color:#1d3f73">
           <i class="fa-solid fa-circle-info"></i> Tujuan Strategis, Sasaran, dan IKU berlaku untuk semua tahun dalam periode Renstra ini. Yang perlu diperbarui tiap tahun cuma <b>Target IKU</b> dan <b>Target Sasaran</b> di bawah &mdash; kalau belum diisi untuk tahun ini, gunakan tombol <b>"Salin Target dari Tahun Lain"</b> di atas.
         </div>
         <div id="ks-view" class="hidden fc mb-2" style="background:#fdfaf2;border-color:#f5e4bc">
-          <div class="fct" style="color:#7a5d1a"><i class="fa-solid fa-circle-check" style="color:#16a34a"></i> Penetapan Konteks Strategis Tersimpan</div>
+          <div class="fct" style="color:#193765"><i class="fa-solid fa-circle-check" style="color:#16a34a"></i> Penetapan Konteks Strategis Tersimpan</div>
           <div class="row g-2" id="ks-detail"></div>
         </div>
         <div class="fc">
@@ -1273,7 +962,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-ko" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-sitemap" style="color:#7c3aed"></i> Penetapan Konteks Risiko Operasional OPD</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-sitemap" style="color:#1f4e8c"></i> Penetapan Konteks Risiko Operasional OPD</h5>
             <div class="ps">Hierarki Program &rarr; Kegiatan &rarr; Sub Kegiatan (sesuai Renja/RKA/SIPD)</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="muat()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
@@ -1290,7 +979,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
             <div class="col-md-6"><label class="fl2">Urusan</label><input id="ko_uru" class="fi2" placeholder="Urusan Pemerintah Fungsi Penunjang"></div>
           </div>
         </div>
-        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.7rem;color:#906c19">
+        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.7rem;color:#1d3f73">
           <i class="fa-solid fa-circle-info"></i> Nama Program/Kegiatan/Sub Kegiatan berlaku untuk semua tahun. Target/indikatornya khusus per tahun &mdash; kalau target tahun ini belum diisi, gunakan tombol <b>"Salin Target dari Tahun Lain"</b> di atas supaya tidak perlu mengetik ulang dari nol.
         </div>
         <div class="sipd-wrap">
@@ -1401,7 +1090,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-3b" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-flag" style="color:#c3911c"></i> Identifikasi &amp; Analisis Risiko Strategis OPD</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-flag" style="color:#b8912f"></i> Identifikasi &amp; Analisis Risiko Strategis OPD</h5>
             <div class="ps">Risiko atas Sasaran Strategis Perangkat Daerah (Renstra/RPJMD)</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="muat()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
@@ -1525,7 +1214,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-evl" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-arrows-rotate" style="color:#7c3aed"></i> Evaluasi Risk Register</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-arrows-rotate" style="color:#1f4e8c"></i> Evaluasi Risk Register</h5>
             <div class="ps">Evaluasi / Revisi RTP &middot; Ganti RTP &middot; Tambah Risiko Baru di perjalanan</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="muat()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
@@ -1553,7 +1242,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-kom" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-comments" style="color:#856313"></i> Komunikasi Kegiatan Pengendalian</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-comments" style="color:#1d3f73"></i> Komunikasi Kegiatan Pengendalian</h5>
             <div class="ps">Rencana dan Realisasi atas Pengkomunikasian atas Kegiatan Pengendalian yang Dibangun</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="bukaModalKom()"><i class="fa-solid fa-plus"></i> Tambah Data</button>
@@ -1574,7 +1263,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-pmt" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-magnifying-glass" style="color:#7c3aed"></i> Pemantauan Kegiatan Pengendalian</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-magnifying-glass" style="color:#1f4e8c"></i> Pemantauan Kegiatan Pengendalian</h5>
             <div class="ps">Rencana dan Realisasi atas Pemantauan Kegiatan Pengendalian Intern yang Dibutuhkan</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="bukaModalPmt()"><i class="fa-solid fa-plus"></i> Tambah Data</button>
@@ -1595,13 +1284,13 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
 
       <div id="pg-f10" class="pg hidden">
         <div class="ph">
-          <div><h5 class="pt"><i class="fa-solid fa-clipboard-check" style="color:#856313"></i> Kejadian Risiko &amp; Pelaksanaan RTP</h5>
+          <div><h5 class="pt"><i class="fa-solid fa-clipboard-check" style="color:#1d3f73"></i> Kejadian Risiko &amp; Pelaksanaan RTP</h5>
             <div class="ps">Pencatatan Kejadian Risiko &amp; Status Pelaksanaan RTP untuk setiap risiko (Form 10 Lampiran Perbup)</div></div>
           <div class="d-flex gap-2">
             <button class="bp bsm" onclick="muat()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
           </div>
         </div>
-        <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#755815">
+        <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#17345e">
           <i class="fa-solid fa-circle-info"></i> Klik <b>Catat/Perbarui</b> pada baris risiko untuk mengisi Form 10 (tanggal kejadian, sebab, dampak, status efektivitas RTP, dan bukti dukung). Data di sini bersumber sama dengan menu RTP.
         </div>
         <div class="tw" style="overflow-x:auto">
@@ -1652,7 +1341,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
           <button class="bp bsm" onclick="muatRadarOPD()"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>
         </div>
 
-        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#906c19">
+        <div style="background:#fdf9f1;border:1px solid #f1d89f;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.76rem;color:#1d3f73">
           <i class="fa-solid fa-circle-info"></i> Halaman ini bersifat bantu-ingat, bukan alat persetujuan. Skor menilai kelengkapan PROSES (apakah setiap tahap siklus sudah dijalankan) &mdash; bukan menilai benar/salah isi risiko, yang tetap sepenuhnya wewenang OPD sebagai pemilik risiko.
         </div>
 
@@ -1718,7 +1407,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
                 <tr><td style="border:1px solid #ddd;padding:5px">Sangat Rendah</td><td style="border:1px solid #ddd;padding:5px;text-align:center">1&ndash;5</td><td style="border:1px solid #ddd;padding:5px;background:var(--blu);color:#fff;text-align:center;font-weight:700">BIRU</td><td style="border:1px solid #ddd;padding:5px;text-align:center;color:var(--blu)">Tidak</td></tr>
               </tbody>
             </table>
-            <div style="margin-top:8px;background:#fff8e8;border:1px solid #f0d060;border-radius:6px;padding:8px 11px;font-size:.7rem;color:#7a5f00">
+            <div style="margin-top:8px;background:#fff8e8;border:1px solid #f0d060;border-radius:6px;padding:8px 11px;font-size:.7rem;color:#152e53">
               <b><i class="fa-solid fa-circle-info"></i> Selera Risiko:</b> Zona Sedang&ndash;Sangat Tinggi <b>wajib ditangani</b> dengan RTP. Rendah &amp; Sangat Rendah dapat diterima.
             </div>
           </div></div>
@@ -1759,7 +1448,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-list-check"></i> <span id="mdlKegTitle">Tambah Kegiatan</span></h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <input type="hidden" id="keg_id"><input type="hidden" id="keg_id_prg">
-      <div id="keg_prg_info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:6px 10px;font-size:.72rem;color:#7a5d1a;margin-bottom:10px"></div>
+      <div id="keg_prg_info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:6px 10px;font-size:.72rem;color:#193765;margin-bottom:10px"></div>
       <div class="row g-2">
         <div class="col-md-3"><label class="fl2">Kode Kegiatan</label><input id="keg_kode" class="fi2" placeholder="1.1 / 1.2..."></div>
         <div class="col-md-9"><label class="fl2">Nama Kegiatan <span class="req">*</span></label><input id="keg_nama" class="fi2" placeholder="Penyelenggaraan Pengawasan Internal"></div>
@@ -1783,7 +1472,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-list-ul"></i> <span id="mdlSubTitle">Tambah Sub Kegiatan</span></h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <input type="hidden" id="sub_id"><input type="hidden" id="sub_id_keg">
-      <div id="sub_keg_info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:6px 10px;font-size:.72rem;color:#7a5d1a;margin-bottom:10px"></div>
+      <div id="sub_keg_info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:6px 10px;font-size:.72rem;color:#193765;margin-bottom:10px"></div>
       <div class="row g-2">
         <div class="col-md-3"><label class="fl2">Kode Sub Kegiatan</label><input id="sub_kode" class="fi2" placeholder="1.1.01..."></div>
         <div class="col-md-9"><label class="fl2">Nama Sub Kegiatan <span class="req">*</span></label><input id="sub_nama" class="fi2" placeholder="Pengawasan Kinerja Pemerintah Daerah"></div>
@@ -1808,7 +1497,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="modal-body p-3">
       <input type="hidden" id="mm_id">
       <div id="mm_info" style="background:#fcfbf8;border-radius:6px;padding:8px 11px;font-size:.74rem;color:var(--mut);margin-bottom:10px"></div>
-      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:6px;padding:8px 11px;font-size:.7rem;color:#755815;margin-bottom:10px">
+      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:6px;padding:8px 11px;font-size:.7rem;color:#17345e;margin-bottom:10px">
         <i class="fa-solid fa-circle-info"></i> Form ini hanya untuk mencatat <b>status pelaksanaan</b> RTP di lapangan. Nilai risiko (Dampak/Kemungkinan/Skor) TIDAK bisa diubah dari sini — perubahan skor hanya sah melalui menu <b>Evaluasi Risk Register</b>.
       </div>
       <div class="row g-2">
@@ -2140,7 +1829,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
   <div class="modal-dialog modal-xl"><div class="modal-content">
     <div class="mh"><h6><i class="fa-solid fa-forward"></i> Bawa Risiko ke Tahun Berikutnya (Carry-Over)</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
-      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:.78rem;color:#755815">
+      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:.78rem;color:#17345e">
         <i class="fa-solid fa-circle-info"></i> <b>Seluruh risiko</b> pada tahun asal ditampilkan di sini (apa pun status siklusnya) &mdash; karena setiap tahun anggaran tetap wajib memiliki Risk Register tersendiri sesuai ketentuan SPIP. Risiko yang sebelumnya sudah "Diterima" pun tetap bisa dibawa untuk dipantau ulang di tahun baru.<br>
         <i class="fa-solid fa-wand-magic-sparkles"></i> <b>Kode risiko tahun baru dibuat OTOMATIS</b> (tidak perlu input manual) &mdash; melanjutkan urutan terakhir di tahun tujuan untuk Tingkat/Urusan/OPD yang sama, walaupun tahun tujuan sudah berisi risiko lain. Status siklus risiko baru akan direset ke "Dimitigasi" (siklus pemantauan baru dimulai).
       </div>
@@ -2175,7 +1864,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
   <div class="modal-dialog"><div class="modal-content">
     <div class="mh"><h6><i class="fa-solid fa-copy"></i> Salin Target dari Tahun Lain</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
-      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#755815">
+      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#17345e">
         <i class="fa-solid fa-circle-info"></i> Menyalin seluruh <b>target/indikator</b> Program, Kegiatan, dan Sub Kegiatan dari tahun asal ke tahun tujuan. Nama/kode Program-nya sendiri tidak perlu disalin karena memang sudah dipakai bersama semua tahun. Target yang <b>sudah ada</b> di tahun tujuan tidak akan tertimpa/dilewati &mdash; aman dijalankan berkali-kali.
       </div>
       <div class="row g-2">
@@ -2194,7 +1883,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
   <div class="modal-dialog"><div class="modal-content">
     <div class="mh"><h6><i class="fa-solid fa-copy"></i> Salin Target Konteks Strategis dari Tahun Lain</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
-      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#755815">
+      <div style="background:#fdf8ee;border:1px solid #e3b23d;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.78rem;color:#17345e">
         <i class="fa-solid fa-circle-info"></i> Menyalin seluruh <b>Target IKU</b> dan <b>Target Sasaran</b> dari tahun asal ke tahun tujuan. Tujuan/Sasaran/IKU-nya sendiri tidak perlu disalin karena memang sudah dipakai bersama semua tahun. Kalau tahun tujuan sudah punya target, tidak akan tertimpa.
       </div>
       <div class="row g-2">
@@ -2295,7 +1984,7 @@ input.fi2::placeholder,textarea.fi2::placeholder{color:var(--mut);font-size:.76r
     <div class="mh"><h6><i class="fa-solid fa-key"></i> Ganti Password</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body p-3">
       <div id="gpw-err" class="ae hidden" style="margin-bottom:12px"></div>
-      <div id="gpw-info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:8px 11px;font-size:.74rem;color:#7a5d1a;margin-bottom:12px"></div>
+      <div id="gpw-info" style="background:#fdfaf2;border:1px solid #f5e4bc;border-radius:6px;padding:8px 11px;font-size:.74rem;color:#193765;margin-bottom:12px"></div>
       <div class="row g-2">
         <div class="col-12"><label class="fl2">Password Lama <span class="req">*</span></label><input id="gpw_lama" type="password" class="fi2" placeholder="Masukkan password saat ini" onkeydown="if(event.key==='Enter')document.getElementById('gpw_baru').focus()"></div>
         <div class="col-12"><label class="fl2">Password Baru <span class="req">*</span></label><input id="gpw_baru" type="password" class="fi2" placeholder="Minimal 5 karakter" onkeydown="if(event.key==='Enter')document.getElementById('gpw_konfirmasi').focus()"></div>
@@ -2356,7 +2045,7 @@ function statusBadge(status){
     'Dimitigasi':{bg:'#fef3c7',c:'#92400e',ic:'shield-halved',label:'Dimitigasi'},
     'Diterima':{bg:'#dcfce7',c:'#166534',ic:'circle-check',label:'Diterima'},
     'Diterima (Residual Tinggi)':{bg:'#fee2e2',c:'#991b1b',ic:'triangle-exclamation',label:'Diterima (Residual Tinggi)'},
-    'Carry-Over':{bg:'#faf2df',c:'#906c19',ic:'forward',label:'Carry-Over'}
+    'Carry-Over':{bg:'#faf2df',c:'#1d3f73',ic:'forward',label:'Carry-Over'}
   }[status]||{bg:'#e5e7eb',c:'#374151',ic:'circle-question',label:status};
   return '<span style="font-size:.66rem;background:'+cfg.bg+';color:'+cfg.c+';padding:3px 7px;border-radius:4px;font-weight:700;white-space:nowrap"><i class="fa-solid fa-'+cfg.ic+'"></i> '+cfg.label+'</span>';
 }
@@ -2364,7 +2053,7 @@ function efektivitasBadge(status){
   status=status||'Belum Dilaksanakan';
   var cfg={
     'Belum Dilaksanakan':{bg:'#f3f4f6',c:'#374151',ic:'hourglass-half',label:'Belum Dilaksanakan'},
-    'Dalam Proses':{bg:'#faf2df',c:'#906c19',ic:'spinner',label:'Dalam Proses'},
+    'Dalam Proses':{bg:'#faf2df',c:'#1d3f73',ic:'spinner',label:'Dalam Proses'},
     'Sudah Dilaksanakan - Efektif':{bg:'#dcfce7',c:'#166534',ic:'circle-check',label:'Efektif'},
     'Sudah Dilaksanakan - Belum Efektif':{bg:'#fee2e2',c:'#991b1b',ic:'circle-xmark',label:'Belum Efektif'},
     'Sudah Dilaksanakan - Efektivitas Belum Dapat Diukur':{bg:'#fef3c7',c:'#92400e',ic:'circle-question',label:'Belum Dapat Diukur'}
@@ -2468,6 +2157,7 @@ function doLogin(){
         initSidebar();
         if(res.role==='Admin'){
           // Admin: tampilkan admin dashboard, muat data semua OPD
+          sinkronkanFormTahun();
           go('adm-dash',document.getElementById('nav-adm-dash'));
           muatDaftarTahunLaluMuat();
         } else {
@@ -2632,6 +2322,7 @@ function doJalankanCarryOver(){
 function muat(){
   if(!USER)return;
   showL('Mengambil data...');
+  muatRlist(); muatKomunikasi(); muatPemantauan(); // berjalan bersamaan dengan data utama
   google.script.run
     .withSuccessHandler(function(d){
       hideL();
@@ -2660,9 +2351,6 @@ function muat(){
       renderF10(d.rtp);
       renderEvl(d.evaluasi);
       renderLaporanSiklus();
-      muatRlist();
-      muatKomunikasi();
-      muatPemantauan();
     })
     .withFailureHandler(function(e){hideL();toast('Gagal: '+e.message,'err');})
     .loadData(USER.opd, USER.role, TAHUN_AKTIF);
@@ -3003,7 +2691,7 @@ function render3c(rows){
   order.forEach(function(key){
     var g=groups[key];
     html+='<div style="margin-bottom:12px">';
-    html+='<div style="background:linear-gradient(135deg,#5c481a,#765c1e);color:#fff;padding:8px 13px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">';
+    html+='<div style="background:linear-gradient(135deg,#142c50,#193765);color:#fff;padding:8px 13px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">';
     if(g.namaPrg)html+='<span style="font-size:.63rem;opacity:.7">'+esc(g.namaPrg)+(g.namaKeg?' &rsaquo; '+esc(g.namaKeg):'')+' &rsaquo;</span>';
     html+='<span style="font-weight:700;font-size:.77rem">'+esc(g.namaSub)+'</span>';
     html+='<span style="margin-left:auto;font-size:.65rem;opacity:.7">'+g.rows.length+' risiko</span>';
@@ -3048,7 +2736,7 @@ function renderF5(rows){
       var w=S(r[18]).toLowerCase()||'biru';
       var tk=S(r[27])||(r[3]==='Strategis'?'RSO':'ROO');
       var tkLabel={RSP:'RSP - Strategis Pemda',RSO:'RSO - Strategis OPD',ROO:'ROO - Operasional OPD'}[tk]||tk;
-      var tkColor={RSP:'#fee2e2;color:#991b1b',RSO:'#faf2df;color:#906c19',ROO:'#fef3c7;color:#92400e'}[tk]||'#e5e7eb;color:#374151';
+      var tkColor={RSP:'#fee2e2;color:#991b1b',RSO:'#faf2df;color:#1d3f73',ROO:'#fef3c7;color:#92400e'}[tk]||'#e5e7eb;color:#374151';
       var jb='<span style="font-size:.64rem;background:'+tkColor+';padding:2px 5px;border-radius:3px;font-weight:700" title="'+tkLabel+'">'+tk+'</span>';
       h+='<tr>';
       h+='<td style="text-align:center">'+(i+1)+'</td><td>'+jb+'</td>';
@@ -3153,7 +2841,7 @@ function linkBuktiTombol(link){
   if(!l||l==='-')return '<span style="color:var(--mut);font-size:.65rem;font-style:italic">belum ada</span>';
   var href=l;
   if(!/^https?:\/\//i.test(href)) href='https://'+href;
-  return '<a href="'+esc(href)+'" target="_blank" rel="noopener" class="bsc bsm" style="border-color:#856313;color:#856313;text-decoration:none;display:inline-flex;align-items:center;gap:4px" title="'+esc(l)+'"><i class="fa-solid fa-link"></i> Buka</a>';
+  return '<a href="'+esc(href)+'" target="_blank" rel="noopener" class="bsc bsm" style="border-color:#1d3f73;color:#1d3f73;text-decoration:none;display:inline-flex;align-items:center;gap:4px" title="'+esc(l)+'"><i class="fa-solid fa-link"></i> Buka</a>';
 }
 function renderF7(rows){
   // Risiko dianggap TIDAK PRIORITAS (turun dari daftar "Perlu RTP") HANYA
@@ -3208,14 +2896,14 @@ function renderF7(rows){
       h+='<td class="cs '+w+'">'+esc(r[13])+'</td>';
       h+='<td style="text-align:center;font-size:.67rem;font-weight:700;color:'+sc+'">'+esc(st)+'</td>';
       h+='<td>'+efektivitasBadge(S(r[24]))
-        +(perluEvaluasiResmi(r)?'<br><span style="font-size:.6rem;color:#856313;font-weight:700;white-space:nowrap"><i class="fa-solid fa-arrow-right"></i> Perlu Evaluasi Risk Register</span>':'')
+        +(perluEvaluasiResmi(r)?'<br><span style="font-size:.6rem;color:#1d3f73;font-weight:700;white-space:nowrap"><i class="fa-solid fa-arrow-right"></i> Perlu Evaluasi Risk Register</span>':'')
         +'</td>';
       h+='<td>'+linkBuktiTombol(r[28])+'</td>';
       h+='<td style="font-size:.67rem;color:var(--mut)">'+esc(r[17])+'</td>';
       h+='<td class="no-print"><div class="d-flex gap-1">'
         +'<button class="bp bsm" onclick="bukaMon(\''+idM+'\','+(parseInt(r[11])||3)+','+(parseInt(r[12])||3)+',\''+escQ(r[16])+'\',\''+escQ(r[17]||'')+'\')" title="Perbarui Status Pelaksanaan RTP"><i class="fa-solid fa-pen"></i></button>'
-        +'<button class="bsc bsm" style="border-color:#856313;color:#856313" onclick="bukaForm10(\''+idM+'\')" title="Pencatatan Kejadian Risiko & Status Efektivitas RTP (Form 10)"><i class="fa-solid fa-clipboard-check"></i></button>'
-        +'<button class="bsc bsm" style="border-color:#7c3aed;color:#7c3aed" onclick="bukaEvalDari(\''+escQ(r[1])+'\')" title="Evaluasi Risk Register (resmi menilai ulang & mengesahkan turunnya skor)"><i class="fa-solid fa-arrows-rotate"></i></button>'
+        +'<button class="bsc bsm" style="border-color:#1d3f73;color:#1d3f73" onclick="bukaForm10(\''+idM+'\')" title="Pencatatan Kejadian Risiko & Status Efektivitas RTP (Form 10)"><i class="fa-solid fa-clipboard-check"></i></button>'
+        +'<button class="bsc bsm" style="border-color:#1f4e8c;color:#1f4e8c" onclick="bukaEvalDari(\''+escQ(r[1])+'\')" title="Evaluasi Risk Register (resmi menilai ulang & mengesahkan turunnya skor)"><i class="fa-solid fa-arrows-rotate"></i></button>'
         +'<button class="bsc bsm" style="border-color:#0d9488;color:#0d9488" onclick="bukaRiwayatLintasTahun(\''+escQ(r[1])+'\')" title="Lihat Riwayat Lintas Tahun"><i class="fa-solid fa-timeline"></i></button>'
         +'<button class="bsc bsm" style="border-color:#dc2626;color:#dc2626" onclick="bukaTerimaResidual(\''+escQ(r[1])+'\')" title="Terima sebagai Risiko Residual Tinggi"><i class="fa-solid fa-flag-checkered"></i></button>'
         +(USER&&USER.role==='Admin'?'<button class="bd bsm" onclick="doHapusRisiko(\''+escQ(r[1])+'\')" title="Hapus Risiko Ini dari Register"><i class="fa-solid fa-trash"></i></button>':'')
@@ -3244,7 +2932,7 @@ function renderF7(rows){
       h2+='<td style="font-size:.67rem;color:var(--mut)">'+esc(r[17])+'</td>';
       h2+='<td class="no-print"><div class="d-flex gap-1">'
         +'<button class="bp bsm" onclick="bukaMon(\''+idM+'\','+(parseInt(r[11])||3)+','+(parseInt(r[12])||3)+',\''+escQ(r[16])+'\',\''+escQ(r[17]||'')+'\')" title="Perbarui Status Pelaksanaan RTP"><i class="fa-solid fa-pen"></i></button>'
-        +'<button class="bsc bsm" style="border-color:#856313;color:#856313" onclick="bukaForm10(\''+idM+'\')" title="Pencatatan Kejadian Risiko & Status Efektivitas RTP (Form 10)"><i class="fa-solid fa-clipboard-check"></i></button>'
+        +'<button class="bsc bsm" style="border-color:#1d3f73;color:#1d3f73" onclick="bukaForm10(\''+idM+'\')" title="Pencatatan Kejadian Risiko & Status Efektivitas RTP (Form 10)"><i class="fa-solid fa-clipboard-check"></i></button>'
         +'<button class="bsc bsm" style="border-color:#0d9488;color:#0d9488" onclick="bukaRiwayatLintasTahun(\''+escQ(r[1])+'\')" title="Lihat Riwayat Lintas Tahun"><i class="fa-solid fa-timeline"></i></button>'
         +(USER&&USER.role==='Admin'?'<button class="bd bsm" onclick="doHapusRisiko(\''+escQ(r[1])+'\')" title="Hapus Risiko Ini dari Register"><i class="fa-solid fa-trash"></i></button>':'')
         +'</div></td>';
@@ -5093,7 +4781,7 @@ function nilaiRisikoTd(r){
   var d=parseInt(r[15])||0, k=parseInt(r[16])||0, skor=parseInt(r[17])||0;
   var warna=S(r[18]).toLowerCase()||'biru';
   var tingkat=S(r[20])||'-';
-  var hex=WARNA_HEX[warna]||'#c3911c';
+  var hex=WARNA_HEX[warna]||'#b8912f';
   return '<td style="text-align:center;font-weight:bold">'+(k||'-')+'</td>'
     +'<td style="text-align:center;font-weight:bold">'+(d||'-')+'</td>'
     +'<td style="text-align:center;font-weight:bold;background:'+hex+'22;color:'+hex+'">'+(skor||'-')+'</td>'
@@ -6234,7 +5922,7 @@ function renderAdminUser(rows){
   tb.innerHTML=rows.map(function(r,i){
     var roleBadge=r.role==='Admin'
       ? '<span style="font-size:.64rem;background:#ffedd5;color:#9a3412;padding:3px 7px;border-radius:4px;font-weight:700"><i class="fa-solid fa-shield-halved"></i> Admin</span>'
-      : '<span style="font-size:.64rem;background:#faf2df;color:#906c19;padding:3px 7px;border-radius:4px;font-weight:700"><i class="fa-solid fa-building"></i> OPD</span>';
+      : '<span style="font-size:.64rem;background:#faf2df;color:#1d3f73;padding:3px 7px;border-radius:4px;font-weight:700"><i class="fa-solid fa-building"></i> OPD</span>';
     return '<tr><td class="cs">'+(i+1)+'</td>'
       +'<td style="font-weight:700;font-size:.76rem">'+esc(r.username)+(r.username===USER.username?' <span style="font-size:.6rem;color:var(--mut)">(Anda)</span>':'')+'</td>'
       +'<td style="font-size:.74rem">'+esc(r.opd||'-')+'</td>'
@@ -6581,22 +6269,13 @@ function lihatOPD(opd,el){
 // ============================================================
 function muatDaftarTahunLaluMuat(){
   if(!USER)return;
+  // Data dan daftar tahun diminta BERSAMAAN (tidak saling menunggu).
+  // Dashboard Admin sudah diminta oleh go('adm-dash') saat login.
+  sinkronkanFormTahun();
+  if(USER.role!=='Admin'){muat();renderMtr();muatUrusanDropdown();}
   google.script.run
-    .withSuccessHandler(function(list){
-      _isiDropdownTahun(list);
-      sinkronkanFormTahun();
-      toast('Login berhasil. Menampilkan data tahun '+TAHUN_AKTIF+'.','ok');
-      if(USER.role==='Admin'){
-        muatAdminDashboard();
-      } else {
-        muat();renderMtr();muatUrusanDropdown();
-      }
-    })
-    .withFailureHandler(function(){
-      sinkronkanFormTahun();
-      if(USER.role==='Admin') muatAdminDashboard();
-      else {muat();renderMtr();muatUrusanDropdown();}
-    })
+    .withSuccessHandler(function(list){_isiDropdownTahun(list);})
+    .withFailureHandler(function(){})
     .getDaftarTahunOPD(USER.opd,USER.role);
 }
 function muatDaftarTahun(){
