@@ -78,7 +78,7 @@ async function handle(fn,args,token){
   return {result};}
 
 Deno.serve(async req=>{
-  if(req.method==='OPTIONS')return new Response('ok',{headers:CORS});
+  if(req.method!=='POST')return new Response('ok',{headers:CORS}); // preflight & pemanasan
   try{
     if(!SECRET)throw new Error('SESSION_SECRET belum diatur.');
     const {fn,args=[]}=await req.json();

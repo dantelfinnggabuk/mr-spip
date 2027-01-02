@@ -2,6 +2,13 @@
 import T from './tables.js';
 import {run,sheet} from './engine.js';
 const learned={}; // fungsi -> tabel yang dipakainya
+// Daftar awal: server yang baru menyala langsung mengambil semuanya sekali jalan
+const SEED={
+  loadData:'Konteks Target_Tahunan_KS Program Kegiatan SubKeg Target_Tahunan Master Monitoring Evaluasi',
+  getAdminDashboardData:'Users Master Monitoring',
+  getDaftarTahunOPD:'Master', getDaftarOPD:'Users',
+  getDaftarRisiko:'Master Monitoring',
+  getDaftarKomunikasi:'Komunikasi', getDaftarPemantauan:'Pemantauan'};
 const YEAR_ARG={loadData:2,getAdminDashboardData:0,getKomunikasiPemantauanSemuaOPD:0,getEvaluasiSemuaOPDAdmin:0,getMaturitasSemuaOPD:0,getMaturitasOPD:1,getRisikoMangkrak:2,generateLaporanSemesterAdmin:0};
 const NEEDED='id nama_opd tahun jenis skor warna tingkat status_siklus'.split(' ');
 export const norm=s=>String(s).replace(/\s+/g,' ').trim().toLowerCase();
@@ -27,7 +34,7 @@ export function buildQuery(names,{opd,year}){
 }
 export async function execute(query,fn,args,filter){
   const year=fn in YEAR_ARG?String(args[YEAR_ARG[fn]]??''):'';
-  const need=learned[fn]??=new Set(),data={};
+  const need=learned[fn]??=new Set((SEED[fn]?.split(' ')??[]).map(n=>'MR_'+n)),data={};
   for(let i=0;i<=Object.keys(T).length;i++){
     const fetch=[...need].filter(n=>!data[n]);
     if(fetch.length){const [text,params]=buildQuery(fetch,{...filter,year});Object.assign(data,(await query(text,params))[0]);}
